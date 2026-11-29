@@ -58,8 +58,10 @@
   .sec-head p{color:var(--mut);margin-top:8px;max-width:620px;line-height:1.55;font-size:16px}
   .card{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
   /* featured event */
-  .featured{padding:26px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
-  @media(max-width:760px){.featured{grid-template-columns:1fr}}
+  .featured{padding:26px;display:grid;grid-template-columns:.85fr 1.45fr .95fr;gap:24px;align-items:center}
+  @media(max-width:900px){.featured{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.featured{grid-template-columns:1fr}}
+  .featured img.flyer{width:100%;border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);display:block}
   .featured .badge{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:8px;
     font-family:'Space Mono',monospace;font-weight:700;font-size:12px;padding:4px 10px}
   .featured h3{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,3.6vw,32px);margin:12px 0 8px;line-height:1.15}
@@ -129,6 +131,37 @@
   footer a:hover{text-decoration:underline}
   footer .flinks{display:flex;flex-direction:column;gap:8px;font-size:15px}
   footer .fine{color:#9a9a93;font-size:13px;margin-top:26px;line-height:1.7}
+  /* ---- motion (phase 2) ---- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero>*{animation:fadeUp .8s cubic-bezier(.2,.7,.3,1) both}
+  .hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+  .hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+  .hero>*:nth-child(6){animation-delay:.4s}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(-1.2deg)}}
+  .featured .badge{animation:floaty 3.2s ease-in-out infinite}
+  .card{transition:transform .18s ease,box-shadow .18s ease}
+  .pillar:hover,.event:hover,.member:hover,.step:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  /* scrolling word strip */
+  .strip{background:var(--ink);color:#fff;overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    padding:10px 0;margin:36px 0 4px;transform:rotate(-1.1deg) scale(1.02)}
+  .strip .track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+  .strip span{font-family:'Archivo Black',sans-serif;font-size:17px;letter-spacing:2.5px;padding:0 16px;white-space:nowrap}
+  .strip .g{color:#9BD8AE}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* highlights slider */
+  .slider{overflow:hidden;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:5px 5px 0 var(--ink);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+  .slider .track{display:flex;gap:14px;width:max-content;padding:14px;animation:slide 46s linear infinite}
+  .slider:hover .track{animation-play-state:paused}
+  .slider figure{flex:0 0 auto;width:400px;max-width:78vw;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+  .slider img{width:100%;height:290px;object-fit:cover;display:block}
+  .slider figcaption{font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;padding:8px 12px;color:var(--green)}
+  @media (prefers-reduced-motion: reduce){
+    .strip .track,.slider .track,.featured .badge,.hero>*{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+  }
 </style>
 </head>
 <body>
@@ -160,16 +193,22 @@
       <a class="btn light" href="#events">See upcoming events</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>4</b><span>events hosted &amp; counting</span></div>
-      <div class="stat"><b>6</b><span>free student templates</span></div>
-      <div class="stat"><b>5</b><span>core team members</span></div>
-      <div class="stat"><b>100%</b><span>free, for every student</span></div>
+      <div class="stat"><b data-count="4">0</b><span>events hosted &amp; counting</span></div>
+      <div class="stat"><b data-count="6">0</b><span>free student templates</span></div>
+      <div class="stat"><b data-count="5">0</b><span>core team members</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>free, for every student</span></div>
     </div>
   </div>
+
+  <!-- SCROLLING STRIP -->
+  <div class="strip" aria-hidden="true"><div class="track" id="stripTrack">
+    <span>LEARN</span><span class="g">★</span><span>BUILD</span><span class="g">★</span><span>CONNECT</span><span class="g">★</span><span>NOTION @ FUTMINNA</span><span class="g">★</span>
+  </div></div>
 
   <!-- FEATURED EVENT -->
   <section style="padding-top:14px">
     <div class="card featured">
+      <img class="flyer" src="assets/flyer-student-os.jpg" alt="Build Your Student OS — official workshop flyer">
       <div>
         <span class="badge">★ NEXT EVENT</span>
         <h3>Build Your Student OS — Student OS Workshop</h3>
@@ -234,6 +273,25 @@
         <p style="margin-top:8px"><a href="https://luma.com/2isbgrll" target="_blank" rel="noopener">View on Luma →</a></p>
       </div>
     </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="sec-head">
+      <div class="kicker">Highlights</div>
+      <h2>The Build Session, in pictures</h2>
+      <p>Moments from our first physical event — 18 November 2026, Window on America, FUTMinna Main Library. The reel slides on its own; hover to pause. <a href="https://photos.app.goo.gl/LQDAZdYgniHKtYbY8" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Open the full album →</a></p>
+    </div>
+    <div class="slider"><div class="track" id="hlTrack">
+      <figure><img src="assets/highlights/h1.jpg" alt="Student building with Notion on a laptop at The Build Session" loading="lazy"><figcaption>BUILDING LIVE</figcaption></figure>
+      <figure><img src="assets/highlights/h2.jpg" alt="Build Session team posing with their certificates" loading="lazy"><figcaption>TEAM PHOTO</figcaption></figure>
+      <figure><img src="assets/highlights/h3.jpg" alt="Mini Buildathon winners with their certificates" loading="lazy"><figcaption>BUILDATHON WINNERS</figcaption></figure>
+      <figure><img src="assets/highlights/h4.jpg" alt="Award presentation at The Build Session" loading="lazy"><figcaption>AWARDS</figcaption></figure>
+      <figure><img src="assets/highlights/h5.jpg" alt="Certificate presentation at Window on America, Minna" loading="lazy"><figcaption>CERTIFICATES</figcaption></figure>
+      <figure><img src="assets/highlights/h6.jpg" alt="A winner receiving her prize at The Build Session" loading="lazy"><figcaption>PRIZE PRESENTATION</figcaption></figure>
+      <figure><img src="assets/highlights/h7.jpg" alt="A participant receiving a gift pack at The Build Session" loading="lazy"><figcaption>GIFTS &amp; GOODIES</figcaption></figure>
+      <figure><img src="assets/highlights/h8.jpg" alt="The full Notion @ FUTMINNA group photo at The Build Session" loading="lazy"><figcaption>THE WHOLE FAMILY</figcaption></figure>
+    </div></div>
   </section>
 
   <!-- SPOTLIGHT -->
@@ -339,5 +397,20 @@
   </div>
 </footer>
 
+<script>
+// duplicate marquee tracks for a seamless loop
+['stripTrack','hlTrack'].forEach(function(id){ var t=document.getElementById(id); if(t){ t.innerHTML += t.innerHTML; } });
+// reveal on scroll
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+document.querySelectorAll('section .card, .sec-head, .band, .slider').forEach(function(el){ el.classList.add('rv'); io.observe(el); });
+// count-up stats
+var cio = new IntersectionObserver(function(es){ es.forEach(function(e){
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  var end = +e.target.dataset.count, suf = e.target.dataset.suffix || '', t0 = null;
+  function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0)/1100, 1); e.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if(p < 1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}); }, {threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+</script>
 </body>
 </html>
