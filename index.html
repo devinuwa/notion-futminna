@@ -155,12 +155,33 @@
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
   .slider .track{display:flex;gap:14px;width:max-content;padding:14px;animation:slide 46s linear infinite}
   .slider:hover .track{animation-play-state:paused}
-  .slider figure{flex:0 0 auto;width:400px;max-width:78vw;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+  .slider figure{flex:0 0 auto;width:400px;max-width:78vw;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#E9E7DF}
   .slider img{width:100%;height:290px;object-fit:cover;display:block}
   .slider figcaption{font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;padding:8px 12px;color:var(--green)}
   @media (prefers-reduced-motion: reduce){
     .strip .track,.slider .track,.featured .badge,.hero>*{animation:none}
     .rv{opacity:1;transform:none;transition:none}
+  }
+  /* ---- phone UX ---- */
+  html,body{overflow-x:hidden}
+  @media(max-width:640px){
+    .hero{padding:40px 0 20px}
+    .hero p.lede{font-size:16.5px}
+    .hero .cta .btn{width:100%;text-align:center;padding:14px 20px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:10px 14px}
+    section{padding:32px 0}
+    .featured{padding:18px}
+    .featured .side .btn{text-align:center;padding:13px 16px}
+    .band{padding:22px}
+    .band .cta .btn{width:100%;text-align:center}
+    .strip span{font-size:14px;letter-spacing:2px}
+    .slider figure{width:80vw}
+    .slider img{height:215px}
+    .slider .track{animation-duration:38s}
+    .step .btn{width:100%;text-align:center;padding:13px 16px}
+    .spotlight{padding:20px}
+    footer .cols{gap:24px}
   }
 </style>
 </head>
@@ -283,14 +304,14 @@
       <p>Moments from our first physical event — 18 November 2026, Window on America, FUTMinna Main Library. The reel slides on its own; hover to pause. <a href="https://photos.app.goo.gl/LQDAZdYgniHKtYbY8" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Open the full album →</a></p>
     </div>
     <div class="slider"><div class="track" id="hlTrack">
-      <figure><img src="assets/highlights/h1.jpg" alt="Student building with Notion on a laptop at The Build Session" loading="lazy"><figcaption>BUILDING LIVE</figcaption></figure>
-      <figure><img src="assets/highlights/h2.jpg" alt="Build Session team posing with their certificates" loading="lazy"><figcaption>TEAM PHOTO</figcaption></figure>
-      <figure><img src="assets/highlights/h3.jpg" alt="Mini Buildathon winners with their certificates" loading="lazy"><figcaption>BUILDATHON WINNERS</figcaption></figure>
-      <figure><img src="assets/highlights/h4.jpg" alt="Award presentation at The Build Session" loading="lazy"><figcaption>AWARDS</figcaption></figure>
-      <figure><img src="assets/highlights/h5.jpg" alt="Certificate presentation at Window on America, Minna" loading="lazy"><figcaption>CERTIFICATES</figcaption></figure>
-      <figure><img src="assets/highlights/h6.jpg" alt="A winner receiving her prize at The Build Session" loading="lazy"><figcaption>PRIZE PRESENTATION</figcaption></figure>
-      <figure><img src="assets/highlights/h7.jpg" alt="A participant receiving a gift pack at The Build Session" loading="lazy"><figcaption>GIFTS &amp; GOODIES</figcaption></figure>
-      <figure><img src="assets/highlights/h8.jpg" alt="The full Notion @ FUTMINNA group photo at The Build Session" loading="lazy"><figcaption>THE WHOLE FAMILY</figcaption></figure>
+      <figure><img src="assets/highlights/h1.jpg" alt="Student building with Notion on a laptop at The Build Session"><figcaption>BUILDING LIVE</figcaption></figure>
+      <figure><img src="assets/highlights/h2.jpg" alt="Build Session team posing with their certificates"><figcaption>TEAM PHOTO</figcaption></figure>
+      <figure><img src="assets/highlights/h3.jpg" alt="Mini Buildathon winners with their certificates"><figcaption>BUILDATHON WINNERS</figcaption></figure>
+      <figure><img src="assets/highlights/h4.jpg" alt="Award presentation at The Build Session"><figcaption>AWARDS</figcaption></figure>
+      <figure><img src="assets/highlights/h5.jpg" alt="Certificate presentation at Window on America, Minna"><figcaption>CERTIFICATES</figcaption></figure>
+      <figure><img src="assets/highlights/h6.jpg" alt="A winner receiving her prize at The Build Session"><figcaption>PRIZE PRESENTATION</figcaption></figure>
+      <figure><img src="assets/highlights/h7.jpg" alt="A participant receiving a gift pack at The Build Session"><figcaption>GIFTS &amp; GOODIES</figcaption></figure>
+      <figure><img src="assets/highlights/h8.jpg" alt="The full Notion @ FUTMINNA group photo at The Build Session"><figcaption>THE WHOLE FAMILY</figcaption></figure>
     </div></div>
   </section>
 
