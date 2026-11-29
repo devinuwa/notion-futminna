@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion @ FUTMINNA — Learn. Build. Connect.</title>
+<meta name="description" content="Notion @ FUTMINNA is the student community at the Federal University of Technology, Minna. Workshops, build sessions, quiz nights, free templates and tools — for every student, every department.">
+<link rel="icon" href="assets/cube.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F6F3; --ink:#111111; --green:#0F7B3D; --green-soft:#E3F2E7;
+    --gold:#E9A813; --card:#FFFFFF; --mut:#5C5C57; --line:#111111;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    background-image:radial-gradient(#d8d5cc 1.1px, transparent 1.1px);background-size:22px 22px;}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .mono{font-family:'Space Mono',monospace}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .nav img{height:34px;width:auto}
+  .nav .links{display:flex;gap:22px;align-items:center}
+  .nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  .nav .links a:hover{color:var(--green)}
+  .btn{display:inline-block;background:var(--ink);color:#fff !important;border:2px solid var(--ink);
+    padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;
+    box-shadow:4px 4px 0 rgba(17,17,17,.9);transition:transform .08s, box-shadow .08s}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(17,17,17,.9)}
+  .btn.green{background:var(--green);border-color:var(--ink)}
+  .btn.light{background:#fff;color:var(--ink) !important}
+  .burger{display:none;background:none;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+  @media(max-width:760px){ .nav .links{display:none} .burger{display:block}
+    .nav.open .links{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px 0 16px}
+    .nav{flex-wrap:wrap} }
+  /* hero */
+  .hero{padding:64px 0 30px;text-align:left}
+  .eyebrow{display:inline-block;background:var(--green-soft);border:2px solid var(--ink);border-radius:999px;
+    padding:5px 14px;font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:.4px}
+  h1{font-family:'Archivo Black',sans-serif;font-size:clamp(38px,6.4vw,64px);line-height:1.04;letter-spacing:-.5px;margin:20px 0 6px}
+  h1 .hl{background:linear-gradient(transparent 62%, #9BD8AE 62%)}
+  .tagline{font-family:'Space Mono',monospace;font-weight:700;font-size:clamp(16px,2.6vw,21px);color:var(--green);margin:10px 0 14px}
+  .hero p.lede{font-size:18px;line-height:1.55;color:#2b2b28;max-width:640px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .stat{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:12px 18px}
+  .stat b{font-family:'Archivo Black',sans-serif;font-size:22px;display:block}
+  .stat span{font-size:13px;color:var(--mut);font-weight:600}
+  /* sections */
+  section{padding:44px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head .kicker{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1.5px}
+  h2{font-family:'Archivo Black',sans-serif;font-size:clamp(27px,4.4vw,38px);line-height:1.12;margin-top:6px}
+  .sec-head p{color:var(--mut);margin-top:8px;max-width:620px;line-height:1.55;font-size:16px}
+  .card{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
+  /* featured event */
+  .featured{padding:26px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
+  @media(max-width:760px){.featured{grid-template-columns:1fr}}
+  .featured .badge{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:8px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:12px;padding:4px 10px}
+  .featured h3{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,3.6vw,32px);margin:12px 0 8px;line-height:1.15}
+  .featured p{color:#333;line-height:1.55}
+  .meta{font-family:'Space Mono',monospace;font-size:14.5px;line-height:1.9;margin-top:10px}
+  .featured .side{display:flex;flex-direction:column;gap:12px}
+  /* pillars */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+  .pillar{padding:20px}
+  .pillar .num{font-family:'Space Mono',monospace;font-weight:700;color:var(--green);font-size:14px}
+  .pillar h3{font-family:'Archivo Black',sans-serif;font-size:20px;margin:8px 0}
+  .pillar p{color:var(--mut);line-height:1.55;font-size:15px}
+  /* events */
+  .events{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.events{grid-template-columns:1fr}}
+  .event{padding:20px}
+  .event .when{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--green)}
+  .event h3{font-size:19px;font-weight:700;margin:7px 0 6px;line-height:1.3}
+  .event p{color:var(--mut);font-size:15px;line-height:1.55}
+  .event a{color:var(--green);font-weight:700;text-decoration:none}
+  .event a:hover{text-decoration:underline}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+  .tag.past{background:#EFEDE7}.tag.up{background:var(--green-soft)}
+  /* spotlight */
+  .spotlight{padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .spotlight .medal{font-size:44px;background:var(--gold);border:2px solid var(--ink);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 var(--ink)}
+  .spotlight h3{font-family:'Archivo Black',sans-serif;font-size:24px}
+  .spotlight p{color:var(--mut);line-height:1.55;max-width:560px}
+  /* tools */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid3{grid-template-columns:1fr}}
+  .tool{padding:18px;text-decoration:none;color:var(--ink);display:block}
+  .tool h3{font-size:17px;font-weight:700;margin-bottom:6px}
+  .tool p{color:var(--mut);font-size:14.5px;line-height:1.5}
+  .tool .go{color:var(--green);font-weight:700;font-size:14px;margin-top:10px;display:inline-block}
+  a.tool:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:900px){.team{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.team{grid-template-columns:repeat(2,1fr)}}
+  .member{padding:18px 14px;text-align:center}
+  .avatar{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);background:var(--green-soft);
+    display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:19px;margin:0 auto 10px}
+  .member h3{font-size:15.5px;line-height:1.3}
+  .member p{font-family:'Space Mono',monospace;font-size:12px;color:var(--green);font-weight:700;margin-top:4px;line-height:1.5}
+  /* join steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{padding:20px}
+  .step .n{background:var(--ink);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:var(--mut);font-size:15px;line-height:1.55;margin-bottom:14px}
+  /* collab band */
+  .band{background:var(--ink);color:#fff;border-radius:16px;padding:30px;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(17,17,17,.35)}
+  .band h2{color:#fff}
+  .band p{color:#cfcfc8;line-height:1.6;margin-top:8px;max-width:640px}
+  .band .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+  .band a.mail{color:#9BD8AE;font-weight:700}
+  /* footer */
+  footer{background:var(--ink);color:#fff;margin-top:50px;padding:38px 0 30px}
+  footer img{height:36px;width:auto;margin-bottom:16px}
+  footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:#9BD8AE;text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+  footer .flinks{display:flex;flex-direction:column;gap:8px;font-size:15px}
+  footer .fine{color:#9a9a93;font-size:13px;margin-top:26px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" id="topnav">
+    <a href="#top"><img src="assets/lockup.png" alt="Notion @ FUTMINNA"></a>
+    <button class="burger" onclick="document.getElementById('topnav').classList.toggle('open')">Menu</button>
+    <nav class="links">
+      <a href="#events">Events</a>
+      <a href="#tools">Templates &amp; Tools</a>
+      <a href="#team">Team</a>
+      <a href="#join">Join</a>
+      <a class="btn green" href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i" target="_blank" rel="noopener">Join the Community</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow">FEDERAL UNIVERSITY OF TECHNOLOGY, MINNA</span>
+    <h1>Where FUTMinna students <span class="hl">learn, build</span> &amp; connect.</h1>
+    <div class="tagline">LEARN. BUILD. CONNECT.</div>
+    <p class="lede">Notion @ FUTMINNA is the student community helping you organise your studies, build real projects and meet people who get things done — with Notion at the centre. Open to every student, in every department.</p>
+    <div class="cta">
+      <a class="btn green" href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i" target="_blank" rel="noopener">Join the Community — it's free</a>
+      <a class="btn light" href="#events">See upcoming events</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>events hosted &amp; counting</span></div>
+      <div class="stat"><b>6</b><span>free student templates</span></div>
+      <div class="stat"><b>5</b><span>core team members</span></div>
+      <div class="stat"><b>100%</b><span>free, for every student</span></div>
+    </div>
+  </div>
+
+  <!-- FEATURED EVENT -->
+  <section style="padding-top:14px">
+    <div class="card featured">
+      <div>
+        <span class="badge">★ NEXT EVENT</span>
+        <h3>Build Your Student OS — Student OS Workshop</h3>
+        <p>A hands-on workshop: build your own Student OS in Notion — one workspace for your courses, assignments, notes and deadlines. Bring a laptop and charger, and create a free Notion account before the session.</p>
+        <div class="meta">📅 Wednesday 2 December 2026 · 1:00 PM<br>📍 Window on America, FUTMinna Main Library</div>
+      </div>
+      <div class="side">
+        <a class="btn green" href="https://luma.com/owp0oiin" target="_blank" rel="noopener">Register on Luma</a>
+        <a class="btn light" href="https://student-os-flyer.vercel.app/" target="_blank" rel="noopener">Make your attendee flyer</a>
+        <a class="btn light" href="https://vaulted-leopard-039.notion.site/427dc70751b580f1a663ffabe06bf226" target="_blank" rel="noopener">Register as a member</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="what">
+    <div class="sec-head">
+      <div class="kicker">What we do</div>
+      <h2>One community, four ways to grow</h2>
+    </div>
+    <div class="grid4">
+      <div class="card pillar"><div class="num">01</div><h3>Learn</h3><p>Workshops and study sessions that take you from your first Notion page to a full student workspace.</p></div>
+      <div class="card pillar"><div class="num">02</div><h3>Build</h3><p>Build sessions and mini buildathons where teams design and ship real Notion workspaces in one sitting.</p></div>
+      <div class="card pillar"><div class="num">03</div><h3>Compete</h3><p>Quiz nights like THE NOTION SHOWDOWN — fast rounds, live scores, champions crowned.</p></div>
+      <div class="card pillar"><div class="num">04</div><h3>Connect</h3><p>A community of students across departments, plus a weekly spotlight celebrating members who shine.</p></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="sec-head">
+      <div class="kicker">Events</div>
+      <h2>What's on</h2>
+      <p>Events are announced in the WhatsApp group and on Luma. Register on Luma to get notified of every new event.</p>
+    </div>
+    <div class="events">
+      <div class="card event">
+        <span class="tag up">UPCOMING</span>
+        <div class="when">WED 2 DEC 2026 · 1:00 PM · MAIN LIBRARY</div>
+        <h3>Build Your Student OS — Student OS Workshop</h3>
+        <p>Hands-on: build a workspace for courses, assignments, notes and deadlines.</p>
+        <p style="margin-top:8px"><a href="https://luma.com/owp0oiin" target="_blank" rel="noopener">Register →</a></p>
+      </div>
+      <div class="card event">
+        <span class="tag past">PAST</span>
+        <div class="when">18 NOV 2026 · WINDOW ON AMERICA</div>
+        <h3>The Build Session — Learning Lab + Mini Buildathon</h3>
+        <p>Our first physical event: Notioneers went from virtual to reality — learning, building and connecting.</p>
+        <p style="margin-top:8px"><a href="https://photos.app.goo.gl/LQDAZdYgniHKtYbY8" target="_blank" rel="noopener">See photos &amp; videos →</a></p>
+      </div>
+      <div class="card event">
+        <span class="tag past">PAST</span>
+        <div class="when">28 NOV 2026 · WHATSAPP QUIZ NIGHT</div>
+        <h3>THE NOTION SHOWDOWN</h3>
+        <p>Five fast rounds, 335 points on the table. Champion: Adeniran Abdullahi with 220 points.</p>
+      </div>
+      <div class="card event">
+        <span class="tag past">PAST</span>
+        <div class="when">OUR FIRST EVENT</div>
+        <h3>SYSTEM LAUNCH: Notion Arrives at FUTMINNA</h3>
+        <p>FUTMINNA's first-ever Notion event — the day the community was born.</p>
+        <p style="margin-top:8px"><a href="https://luma.com/2isbgrll" target="_blank" rel="noopener">View on Luma →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOTLIGHT -->
+  <section id="wins">
+    <div class="sec-head">
+      <div class="kicker">Wins &amp; Spotlight</div>
+      <h2>Community spotlight</h2>
+    </div>
+    <div class="card spotlight">
+      <div class="medal">🏆</div>
+      <div>
+        <h3>Adeniran Abdullahi — Notion Champion</h3>
+        <p><b>1st Place · THE NOTION SHOWDOWN · 220 points</b> · Mechanical Engineering. Adeniran out-thought the whole group across five rounds to claim the crown — and this week's community spotlight.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES & TOOLS -->
+  <section id="tools">
+    <div class="sec-head">
+      <div class="kicker">Templates &amp; Tools</div>
+      <h2>Free, and made for FUTMinna students</h2>
+      <p>Open any template on our Notion page and duplicate it into your own workspace. The tools run right in your browser.</p>
+    </div>
+    <div class="grid3">
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>🎓 Student OS Dashboard</h3><p>Your whole semester in one place — courses, timetable and weekly review.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>✅ Assignment Tracker</h3><p>Every assignment, course, due date and status — never miss a deadline again.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>📝 Class Notes</h3><p>A clean structure for lecture notes: key points, examples and questions to ask.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>📚 Exam Revision Planner</h3><p>Plan revision topic by topic and track your confidence before exams.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>🛠️ Project Planner</h3><p>Tasks, owners and deadlines for team projects and builds.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener"><h3>🔥 Habit Tracker</h3><p>Build study habits that stick, one ticked day at a time.</p><span class="go">Get the template →</span></a>
+      <a class="card tool" href="https://student-os-flyer.vercel.app/cgpa.html" target="_blank" rel="noopener"><h3>🧮 CGPA Calculator</h3><p>Our own calculator on the FUTMINNA 5.0 scale — add courses, units and grades, see your GPA and CGPA instantly.</p><span class="go">Open the calculator →</span></a>
+      <a class="card tool" href="https://student-os-flyer.vercel.app/" target="_blank" rel="noopener"><h3>🎟️ Attendee Flyer Generator</h3><p>Going to the Student OS Workshop? Make your personalised “I will be attending” flyer in seconds.</p><span class="go">Make your flyer →</span></a>
+      <a class="card tool" href="https://academy.notion.com" target="_blank" rel="noopener"><h3>🏫 Notion Academy</h3><p>Learn Notion the official way — free lessons from the Notion team, plus tutorials on our Resources page.</p><span class="go">Start learning →</span></a>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="sec-head">
+      <div class="kicker">Core Team</div>
+      <h2>Meet the team</h2>
+    </div>
+    <div class="team">
+      <div class="card member"><div class="avatar">ID</div><h3>Ibrahim Danjuma</h3><p>CAMPUS LEAD</p></div>
+      <div class="card member"><div class="avatar">PO</div><h3>Peter Onah Apeh</h3><p>CO-LEAD</p></div>
+      <div class="card member"><div class="avatar">MI</div><h3>Muhammad Inuwa M.</h3><p>WORKSPACE / TECHNICAL LEAD</p></div>
+      <div class="card member"><div class="avatar">HR</div><h3>Habeebullahi Raji</h3><p>PARTNERSHIP LEAD</p></div>
+      <div class="card member"><div class="avatar">HO</div><h3>Henry Onyilo</h3><p>DESIGN LEAD</p></div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="sec-head">
+      <div class="kicker">Membership</div>
+      <h2>Free for every student at FUTMinna</h2>
+      <p>Not only technical courses — every department, every level. Join in three steps:</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Register as a member</h3><p>Fill the short member registration form so we know you and your department.</p><a class="btn green" href="https://vaulted-leopard-039.notion.site/427dc70751b580f1a663ffabe06bf226" target="_blank" rel="noopener">Register now</a></div>
+      <div class="card step"><div class="n">2</div><h3>Join the WhatsApp group</h3><p>Where announcements, study help and community gist live day to day.</p><a class="btn light" href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i" target="_blank" rel="noopener">Join WhatsApp group</a></div>
+      <div class="card step"><div class="n">3</div><h3>Follow events on Luma</h3><p>Register for events on Luma and get notified whenever a new one drops.</p><a class="btn light" href="https://luma.com/owp0oiin" target="_blank" rel="noopener">See events on Luma</a></div>
+    </div>
+  </section>
+
+  <!-- COLLABORATE -->
+  <section id="collab">
+    <div class="band">
+      <div class="kicker mono" style="color:#9BD8AE;font-size:13px;font-weight:700;letter-spacing:1.5px">WORK WITH US</div>
+      <h2>Request an event or collaboration</h2>
+      <p>Want us to speak at your event, run a workshop for your class or department, or partner with your community? Send a request — or write to us at <a class="mail" href="mailto:notionfutminna@gmail.com">notionfutminna@gmail.com</a>.</p>
+      <div class="cta">
+        <a class="btn green" href="https://vaulted-leopard-039.notion.site/427dc70751b5805cac5edbd7d1a0293f" target="_blank" rel="noopener">Request an event / collaboration</a>
+        <a class="btn light" href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener">Visit our Notion page</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/lockup-white.png" alt="Notion @ FUTMINNA">
+    <div class="cols">
+      <div class="flinks">
+        <a href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i" target="_blank" rel="noopener">WhatsApp Community</a>
+        <a href="https://www.linkedin.com/company/notion-futminna" target="_blank" rel="noopener">LinkedIn — Notion @ FUTMINNA</a>
+        <a href="https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c" target="_blank" rel="noopener">Our Notion Page</a>
+      </div>
+      <div class="flinks">
+        <a href="#events">Events</a>
+        <a href="#tools">Templates &amp; Tools</a>
+        <a href="#join">Become a Member</a>
+      </div>
+      <div class="flinks">
+        <span>Contact</span>
+        <a href="mailto:notionfutminna@gmail.com">notionfutminna@gmail.com</a>
+        <span>Window on America, FUTMinna Main Library</span>
+      </div>
+    </div>
+    <div class="fine">Notion @ FUTMINNA — a student community at the Federal University of Technology, Minna. Learn. Build. Connect.<br>Made with ♡ by the Notion @ FUTMINNA community.</div>
+  </div>
+</footer>
+
+</body>
+</html>
