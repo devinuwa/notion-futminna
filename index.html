@@ -125,6 +125,20 @@
   .who-row .n{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--green);min-width:44px}
   .who-row h3{font-size:19px;margin-bottom:5px}
   .who-row p{color:var(--mut);font-size:15px;line-height:1.6;max-width:720px}
+  /* fields showcase */
+  .fslider{overflow:hidden;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+  .fslider .track{display:flex;gap:14px;width:max-content;padding:14px;animation:slide 42s linear infinite}
+  .fslider:hover .track{animation-play-state:paused}
+  .mock{flex:0 0 auto;width:320px;max-width:82vw;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+  .mock .mhead{padding:12px 14px;font-family:'Archivo Black',sans-serif;font-size:15px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mock .mhead span{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;white-space:nowrap}
+  .mock .mwin{padding:12px 14px 6px}
+  .mock .dots{display:flex;gap:5px;margin-bottom:10px}
+  .mock .dots i{width:9px;height:9px;border-radius:50%;background:#D8D4C8;display:block}
+  .mock .search{border:1.5px solid #D8D4C8;border-radius:7px;color:#9a978c;font-size:12px;padding:5px 9px;margin-bottom:8px}
+  .mock .mi{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;padding:5px 2px;color:#33322d}
+  .mock .mi .ic{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
+  .mock .mfoot{padding:10px 14px 12px;border-top:2px dashed #D8D4C8;font-size:12.5px;color:var(--mut);line-height:1.5}
   /* join steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:760px){.steps{grid-template-columns:1fr}}
@@ -174,7 +188,7 @@
   .slider img{width:100%;height:290px;object-fit:cover;display:block}
   .slider figcaption{font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;padding:8px 12px;color:var(--green)}
   @media (prefers-reduced-motion: reduce){
-    .strip .track,.slider .track,.featured .badge,.hero>*{animation:none}
+    .strip .track,.slider .track,.fslider .track,.featured .badge,.hero>*{animation:none}
     .rv{opacity:1;transform:none;transition:none}
   }
   /* ---- phone UX ---- */
@@ -299,6 +313,22 @@
     <div class="who-row"><div class="n">02</div><div><h3>Build Sessions &amp; Mini Buildathons</h3><p>We learn by building. Teams design and ship real Notion workspaces in one sitting, and the best builds get recognised.</p></div></div>
     <div class="who-row"><div class="n">03</div><div><h3>Quizzes &amp; Competitions</h3><p>Fast quiz nights like THE NOTION SHOWDOWN, with live scores, champions crowned, and a spotlight each week for members who shine.</p></div></div>
     <div class="who-row"><div class="n">04</div><div><h3>Templates, Tools &amp; Community</h3><p>Six free student templates, a CGPA calculator and a flyer generator, plus a WhatsApp community where students across departments help each other every day.</p></div></div>
+  </section>
+
+  <!-- NOTION FOR EVERY FIELD -->
+  <section id="fields">
+    <div class="sec-head">
+      <div class="kicker">Beyond the classroom</div>
+      <h2>Notion is not for students only.</h2>
+      <p class="who-lead">Students brought Notion to FUTMinna, but the same tool runs product teams, design studios, businesses and whole communities. Whatever your field, there is a workspace for it. Watch a few slide by.</p>
+    </div>
+    <div class="fslider"><div class="track" id="fieldTrack">
+      <div class="mock"><div class="mhead" style="background:#E7F4EA">🎓 Students<span>STUDENT OS</span></div><div class="mwin"><div class="dots"><i></i><i></i><i></i></div><div class="search">Search or ask</div><div class="mi"><span class="ic" style="background:#E7F4EA">📚</span>Course notes</div><div class="mi"><span class="ic" style="background:#E7F4EA">✅</span>Assignment tracker</div><div class="mi"><span class="ic" style="background:#E7F4EA">🗓</span>Exam timetable</div><div class="mi"><span class="ic" style="background:#E7F4EA">🎯</span>CGPA planner</div></div><div class="mfoot">Courses, deadlines and grades in one calm place.</div></div>
+      <div class="mock"><div class="mhead" style="background:#E9E4F4">💻 Developers<span>DEV HUB</span></div><div class="mwin"><div class="dots"><i></i><i></i><i></i></div><div class="search">Search or ask</div><div class="mi"><span class="ic" style="background:#E9E4F4">🚀</span>Sprint board</div><div class="mi"><span class="ic" style="background:#E9E4F4">🐛</span>Bug tracker</div><div class="mi"><span class="ic" style="background:#E9E4F4">📄</span>Project docs</div><div class="mi"><span class="ic" style="background:#E9E4F4">🔍</span>Code review log</div></div><div class="mfoot">Plan sprints, track bugs and keep docs where the team works.</div></div>
+      <div class="mock"><div class="mhead" style="background:#FBE3EE">🎨 Designers<span>DESIGN STUDIO</span></div><div class="mwin"><div class="dots"><i></i><i></i><i></i></div><div class="search">Search or ask</div><div class="mi"><span class="ic" style="background:#FBE3EE">🖼</span>Portfolio</div><div class="mi"><span class="ic" style="background:#FBE3EE">🎨</span>Brand assets</div><div class="mi"><span class="ic" style="background:#FBE3EE">💬</span>Feedback tracker</div><div class="mi"><span class="ic" style="background:#FBE3EE">🗓</span>Client calendar</div></div><div class="mfoot">Keep projects, assets and client feedback together.</div></div>
+      <div class="mock"><div class="mhead" style="background:#FDEBD7">📣 Community Managers<span>COMMUNITY HQ</span></div><div class="mwin"><div class="dots"><i></i><i></i><i></i></div><div class="search">Search or ask</div><div class="mi"><span class="ic" style="background:#FDEBD7">📅</span>Content calendar</div><div class="mi"><span class="ic" style="background:#FDEBD7">👥</span>Member directory</div><div class="mi"><span class="ic" style="background:#FDEBD7">🎤</span>Event planner</div><div class="mi"><span class="ic" style="background:#FDEBD7">📊</span>Growth tracker</div></div><div class="mfoot">Plan posts, run events and grow the community from one page.</div></div>
+      <div class="mock"><div class="mhead" style="background:#FBF3C4">🚀 Entrepreneurs<span>BUSINESS OS</span></div><div class="mwin"><div class="dots"><i></i><i></i><i></i></div><div class="search">Search or ask</div><div class="mi"><span class="ic" style="background:#FBF3C4">🧾</span>Invoice tracker</div><div class="mi"><span class="ic" style="background:#FBF3C4">🛠</span>Product roadmap</div><div class="mi"><span class="ic" style="background:#FBF3C4">🤝</span>Client list</div><div class="mi"><span class="ic" style="background:#FBF3C4">💰</span>Sales pipeline</div></div><div class="mfoot">Run the whole business, clients, money and plans, in one workspace.</div></div>
+    </div></div>
   </section>
 
   <!-- EVENTS -->
@@ -464,7 +494,7 @@
 
 <script>
 // duplicate marquee tracks for a seamless loop
-['stripTrack','hlTrack'].forEach(function(id){ var t=document.getElementById(id); if(t){ t.innerHTML += t.innerHTML; } });
+['stripTrack','hlTrack','fieldTrack'].forEach(function(id){ var t=document.getElementById(id); if(t){ t.innerHTML += t.innerHTML; } });
 // reveal on scroll
 var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
 document.querySelectorAll('section .card, .sec-head, .band, .slider').forEach(function(el){ el.classList.add('rv'); io.observe(el); });
