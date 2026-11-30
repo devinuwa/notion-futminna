@@ -102,10 +102,10 @@
   .tool .go{color:var(--green);font-weight:700;font-size:14px;margin-top:10px;display:inline-block}
   a.tool:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
   /* team */
-  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  @media(max-width:900px){.team{grid-template-columns:repeat(3,1fr)}}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:560px){.team{grid-template-columns:repeat(2,1fr)}}
-  .member{padding:18px 14px;text-align:center}
+  .member{padding:14px;text-align:center}
+  .member img{width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--ink);border-radius:10px;display:block;margin-bottom:12px}
   .avatar{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);background:var(--green-soft);
     display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:19px;margin:0 auto 10px}
   .member h3{font-size:15.5px;line-height:1.3}
@@ -216,7 +216,7 @@
     <div class="stats">
       <div class="stat"><b data-count="4">0</b><span>events hosted &amp; counting</span></div>
       <div class="stat"><b data-count="6">0</b><span>free student templates</span></div>
-      <div class="stat"><b data-count="5">0</b><span>core team members</span></div>
+      <div class="stat"><b data-count="6">0</b><span>core team members</span></div>
       <div class="stat"><b data-count="100" data-suffix="%">0</b><span>free, for every student</span></div>
     </div>
   </div>
@@ -357,11 +357,12 @@
       <h2>Meet the team</h2>
     </div>
     <div class="team">
-      <div class="card member"><div class="avatar">ID</div><h3>Ibrahim Danjuma</h3><p>CAMPUS LEAD</p></div>
-      <div class="card member"><div class="avatar">PO</div><h3>Peter Onah Apeh</h3><p>CO-LEAD</p></div>
-      <div class="card member"><div class="avatar">MI</div><h3>Muhammad Inuwa M.</h3><p>WORKSPACE / TECHNICAL LEAD</p></div>
-      <div class="card member"><div class="avatar">HR</div><h3>Habeebullahi Raji</h3><p>PARTNERSHIP LEAD</p></div>
-      <div class="card member"><div class="avatar">HO</div><h3>Henry Onyilo</h3><p>DESIGN LEAD</p></div>
+      <div class="card member"><img src="assets/team/ibrahim.jpg" alt="Portrait of Ibrahim Danjuma"><h3>Ibrahim Danjuma</h3><p>CAMPUS LEAD</p></div>
+      <div class="card member"><img src="assets/team/peter.jpg" alt="Portrait of Peter Onah Apeh"><h3>Peter Onah Apeh</h3><p>CO-LEAD</p></div>
+      <div class="card member"><img src="assets/team/inuwa.jpg" alt="Portrait of Muhammad Inuwa Muhammad"><h3>Muhammad Inuwa Muhammad</h3><p>TECHNICAL LEAD</p></div>
+      <div class="card member"><img src="assets/team/henry.jpg" alt="Portrait of Henry Onyilo"><h3>Henry Onyilo</h3><p>DESIGN LEAD</p></div>
+      <div class="card member"><img src="assets/team/habeeb.jpg" alt="Portrait of Habeebullahi Raji"><h3>Habeebullahi Raji</h3><p>PARTNERSHIP LEAD</p></div>
+      <div class="card member"><img src="assets/team/fatima.jpg" alt="Portrait of Fatima Olajide"><h3>Fatima Olajide</h3><p>COMMUNITY LEAD</p></div>
     </div>
   </section>
 
