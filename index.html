@@ -156,7 +156,12 @@
   .band .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
   .band a.mail{color:#9BD8AE;font-weight:700}
   /* footer */
-  footer{background:var(--ink);color:#fff;margin-top:50px;padding:38px 0 30px}
+  footer{background:var(--ink);color:#fff;margin-top:50px;padding:38px 0 0}
+  .giant{overflow:hidden;text-align:center;margin-top:36px;line-height:.76;user-select:none}
+  .giant span{display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(44px,9.6vw,170px);
+    letter-spacing:-1px;white-space:nowrap;transform:translateY(17%);
+    background:linear-gradient(180deg,rgba(255,255,255,.95) 25%,rgba(255,255,255,0) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
   footer img{height:36px;width:auto;margin-bottom:16px}
   footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
   footer a{color:#9BD8AE;text-decoration:none;font-weight:600}
@@ -494,6 +499,7 @@
     </div>
     <div class="fine">Notion @ FUTMINNA — a student community at the Federal University of Technology, Minna. Learn. Build. Connect.<br>Made with ♡ by the Notion @ FUTMINNA community.</div>
   </div>
+  <div class="giant" aria-hidden="true"><span>Notion @ FUTMINNA</span></div>
 </footer>
 
 <script>
