@@ -1,0 +1,17 @@
+# CI: verify the static site files are present.
+# CD: Vercel auto-deploys on push to main; this workflow is the CI gate.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify site files exist
+        run: test -f index.html
