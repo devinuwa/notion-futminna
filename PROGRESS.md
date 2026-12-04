@@ -97,3 +97,13 @@
   exist; events = 3 rows, announcements = 3 rows, quiz_winners = 1 row (Adeniran Abdullahi).
   Blocker 1 above is RESOLVED. Remaining owner actions: GitHub push approvals, Gmail App
   Password, asset upload run, preview screenshots.
+
+## 2026-12-04 morning — push, PR, preview (Inuwa present)
+- Push authorised 06:13 WAT. Branch rebuild/nextjs created from main (a8e324d); 96 text files pushed in 4 milestone-grouped commits. Not pushed: package-lock.json (320KB exceeds the connector's ~128KB single-argument limit; Vercel resolves fresh), skill bundles and tooling (~84MB, local only), binary images (served from Supabase Storage), legacy/ (main's static files remain on the branch).
+- Storage fix (33f7a3f local / pushed): siteAsset() now returns Supabase Storage public URLs (photos bucket, site/ prefix); scripts/upload-assets.mjs run: 18/18 assets uploaded.
+- PR #1 OPEN: https://github.com/devinuwa/notion-futminna/pull/1 (base main, head rebuild/nextjs). Merge held for Inuwa's review.
+- Vercel env vars set on project notion-futminna (Production + Preview): NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ADMIN_EMAILS, GMAIL_USER. GMAIL_APP_PASSWORD still pending Inuwa's secure entry.
+- First preview builds failed with STATIC_BUILD_NO_OUT_DIR: the Vercel project was configured for the static site. Fix: vercel.json {"framework":"nextjs"} on the branch (commit 170cc2e). Preview then Ready: https://notion-futminna-git-rebuild-nextjs-inuwa.vercel.app
+- Preview QA (live, via browser): home renders fully (header, hero, 5 tabs, announcements, winner card, seeded events). Member count 0 is correct (no registrations yet).
+- Event card fix (031ec03 local / 1ae226e branch): cards stretched to the tallest card in the row, leaving blank space and a scroll-paint glitch on the Showdown card. Added self-start to EventCard; re-tested live: card compact, text readable at all scroll positions.
+- Still open: Inuwa reviews PR #1 and decides the merge; Gmail App Password via secure entry; screenshots at 1440/768/390 still not captured (Playwright download blocked) — preview link is the visual check for now.
