@@ -107,3 +107,8 @@
 - Preview QA (live, via browser): home renders fully (header, hero, 5 tabs, announcements, winner card, seeded events). Member count 0 is correct (no registrations yet).
 - Event card fix (031ec03 local / 1ae226e branch): cards stretched to the tallest card in the row, leaving blank space and a scroll-paint glitch on the Showdown card. Added self-start to EventCard; re-tested live: card compact, text readable at all scroll positions.
 - Still open: Inuwa reviews PR #1 and decides the merge; Gmail App Password via secure entry; screenshots at 1440/768/390 still not captured (Playwright download blocked) — preview link is the visual check for now.
+
+## 2026-12-04 — MERGED AND LIVE IN PRODUCTION
+- GMAIL_APP_PASSWORD saved in Vercel (Production + Preview, Secret) by Inuwa via browser takeover (the vault cannot fill non-sign-in fields); the checker restored the key name and Preview scope before saving.
+- PR #1 merged by Inuwa 07:06 WAT. Production verified minutes later: https://notion-futminna.vercel.app serves the Next.js rebuild (hero, live stats, sections, team photos from Supabase Storage). The old static site is replaced.
+- Remaining polish items: screenshots at 1440/768/390 (Playwright still blocked in the sandbox; check on a real phone instead); first admin test-send to confirm SMTP end to end; vault note — the secure card saved the app password as a Google login, which may have replaced Inuwa's normal Google password in the vault (fix with a fresh card when convenient).
