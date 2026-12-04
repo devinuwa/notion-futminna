@@ -1,0 +1,109 @@
+# PROGRESS — Notion @ FUTMINNA rebuild (autopilot run, night of 2026-12-03)
+
+## Setup (done)
+- Read PRODUCT.md, DESIGN.md, README.md, the Unslop + Impeccable skills, and the full
+  current site (index.html) for copy and seed data.
+- Moved the fresh Next.js 16.5 / React 19 / Tailwind 4 scaffold into the project root,
+  ran npm install, added @supabase/supabase-js, @supabase/ssr, zod, nodemailer, qrcode,
+  html-to-image, @react-email/components + render, pg, vitest, playwright.
+- Copied the current site assets into public/assets (lockup, cube, flyer, highlights, team).
+- Removed the scaffold's cacheComponents/partialPrefetching flags (classic dynamic
+  rendering fits this app better) and allowed Supabase Storage images in next.config.
+- Local git initialised for per-milestone commits (owner's name, no co-author trailers).
+
+## BLOCKER — database migrations cannot be applied from this sandbox
+- Direct Postgres connections are blocked by the sandbox network policy. The block
+  message, verbatim: "Database connections is turned off for this assistant. To allow
+  it, ask the user to open Muse settings -> Permissions -> Direct network protocols
+  and switch databases from Deny to Ask."
+- The migrations are written and ready: db/migrations/0001_init.sql (schema, member-code
+  sequence + trigger, RLS, storage bucket, realtime) and 0002_seed.sql (site seed data).
+  scripts/migrate.mjs applies them in order once DB access is allowed. They can also be
+  pasted into the Supabase dashboard SQL editor.
+- HTTPS access to Supabase (REST, Auth, Storage) works fine, so the app itself can run
+  against the live project as soon as the tables exist. Until then, public pages render
+  their designed empty states.
+- Playwright's Chromium download also needs an approval that timed out once; will retry.
+  If it stays blocked, screenshots fall back to any Chromium the sandbox already has.
+
+## BLOCKER — screenshots cannot be taken inside this sandbox
+- Playwright's own Chromium download stalls on a permission approval that times
+  out with nobody awake to grant it (tried three times).
+- The sandbox's managed Chromium (/opt/meta-chromium/chrome) refuses direct use:
+  "Hatch WebGL domain policy is required for browser startup" — under both
+  Playwright and plain headless CLI.
+- Fallback used tonight: production build + lint + SSR HTML assertions against
+  the locally running production server. Visual screenshot verification at
+  1440/768/390 still needs doing — either approve the Playwright download, or
+  screenshot the Vercel preview deployment of the rebuild branch from a browser.
+- The storage asset upload (scripts/upload-assets.mjs) also waits on this: its
+  first run reported "Bucket not found" for every file because the photos bucket
+  is created by the blocked migration. The script now creates the bucket itself
+  via the Storage API; it needs one successful run after network approvals.
+
+## Milestones
+- M1 scaffold + home: DONE — commit 1b323a4. Build + lint clean; SSR HTML assertions passed.
+- M2 /join: DONE — commit 282b3df. Photo upload, Zod validation, honeypot, rate limit,
+  duplicate-email 409 with the existing member code, ID card download, welcome campaign queued.
+- M3 /admin: DONE — commit cc17dc8. Magic-link sign-in, allowlist on every page and API
+  route (verified 401 unauthenticated), overview, members table + CSV, announcements and
+  winners editors. Gallery page is a simple list (simplification, as the spec allowed).
+- M4 events: DONE — commit d5de54d. Admin editor with flyer upload and capacity, public
+  /e/[slug] with member/guest registration, unique ticket codes, QR ticket card.
+- M5 email: DONE — commit 98d21b3. 5 React Email templates in the Freebuff letterhead,
+  provider-agnostic sendEmail(), admin composer with preview/test-send, 400/day cap with
+  queueing, campaigns recorded, unsubscribe flow (migration 0003). Live sending still
+  blocked on the owner's Gmail App Password — campaigns record as queued, never crash.
+- M6 check-in: DONE — commit 29284e3. Public self check-in (window: opens 2h before the
+  start, closes 4h after; double check-in refused kindly), admin door console with
+  search, manual/code entry, camera QR via BarcodeDetector where available (typed code
+  is the fallback elsewhere), Realtime attendance with 15s polling fallback.
+- M7 admin tasks: DONE — commit 03fecc3. admin_tasks board: create/assign to any of the
+  three admins, due dates, assignee/status filters, inline status changes, delete, and a
+  highlighted "Your open tasks" section for the signed-in admin.
+- Tests: DONE — commit d9f55d9. Vitest, 23 tests, all passing: member-code format and the
+  uniqueness contract, check-in window boundaries and double-check-in rules.
+- M8 QA + polish: DONE (code-level; visual screenshots still blocked — see blocker above).
+  Audit results: no emoji icons anywhere; no purple/hue classes; the only gradients are
+  the sanctioned footer wordmark fade and the flat headline highlighter; gold appears
+  only on winner elements; every image has alt text; global :focus-visible ring present;
+  reduced-motion handled for the marquee and smooth scroll; all spacing on the 4px grid
+  (no odd arbitrary spacing values). Fixes made: gallery tab buttons and the mobile menu
+  button raised to ~42px tap height. Contrast spot checks: muted #5C5C55 on paper ≈
+  6.3:1, footer fineprint #9A9A93 on ink ≈ 5.9:1 — both pass 4.5:1. Full route smoke
+  test on the production build: /, /join, /unsubscribe, /admin, /admin/tasks all 200,
+  unknown event 404, /api/member-count 200.
+
+## Still blocked (owner actions)
+1. Database migrations 0001–0003 not applied — direct Postgres is denied by sandbox
+   network policy. Apply via the Supabase dashboard SQL editor, or switch Databases
+   from Deny to Ask in Muse settings → Permissions → Direct network protocols and
+   re-run scripts/migrate.mjs. Until then the live tables do not exist and pages show
+   designed empty states.
+2. Screenshots at 1440/768/390 — Playwright Chromium download needs an approval;
+   alternatively screenshot the Vercel preview of the rebuild branch.
+3. GitHub push + PRs — write approvals timed out overnight with nobody awake. All work
+   is committed locally on the rebuild branch history (commits listed above); push
+   branch rebuild/nextjs and open the per-milestone PRs when approvals go through.
+   Nothing has been merged; main and the live site are untouched.
+4. Gmail App Password — GMAIL_APP_PASSWORD is empty in .env.local; add it via secure
+   entry to switch live email sending on. Campaigns queue safely until then.
+5. Storage assets — run scripts/upload-assets.mjs once after the migrations (it now
+   creates the photos bucket itself via the Storage API).
+
+## Update 2026-12-04 04:23 WAT (Muse, after the build)
+- Migrations 0001–0003 APPLIED via the Supabase dashboard SQL Editor (direct Postgres is
+  denied in the sandbox). Verified in the Table Editor: all 8 tables + member_count view
+  exist; events = 3 rows, announcements = 3 rows, quiz_winners = 1 row (Adeniran Abdullahi).
+  Blocker 1 above is RESOLVED. Remaining owner actions: GitHub push approvals, Gmail App
+  Password, asset upload run, preview screenshots.
+
+## 2026-12-04 morning — push, PR, preview (Inuwa present)
+- Push authorised 06:13 WAT. Branch rebuild/nextjs created from main (a8e324d); 96 text files pushed in 4 milestone-grouped commits. Not pushed: package-lock.json (320KB exceeds the connector's ~128KB single-argument limit; Vercel resolves fresh), skill bundles and tooling (~84MB, local only), binary images (served from Supabase Storage), legacy/ (main's static files remain on the branch).
+- Storage fix (33f7a3f local / pushed): siteAsset() now returns Supabase Storage public URLs (photos bucket, site/ prefix); scripts/upload-assets.mjs run: 18/18 assets uploaded.
+- PR #1 OPEN: https://github.com/devinuwa/notion-futminna/pull/1 (base main, head rebuild/nextjs). Merge held for Inuwa's review.
+- Vercel env vars set on project notion-futminna (Production + Preview): NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ADMIN_EMAILS, GMAIL_USER. GMAIL_APP_PASSWORD still pending Inuwa's secure entry.
+- First preview builds failed with STATIC_BUILD_NO_OUT_DIR: the Vercel project was configured for the static site. Fix: vercel.json {"framework":"nextjs"} on the branch (commit 170cc2e). Preview then Ready: https://notion-futminna-git-rebuild-nextjs-inuwa.vercel.app
+- Preview QA (live, via browser): home renders fully (header, hero, 5 tabs, announcements, winner card, seeded events). Member count 0 is correct (no registrations yet).
+- Event card fix (031ec03 local / 1ae226e branch): cards stretched to the tallest card in the row, leaving blank space and a scroll-paint glitch on the Showdown card. Added self-start to EventCard; re-tested live: card compact, text readable at all scroll positions.
+- Still open: Inuwa reviews PR #1 and decides the merge; Gmail App Password via secure entry; screenshots at 1440/768/390 still not captured (Playwright download blocked) — preview link is the visual check for now.

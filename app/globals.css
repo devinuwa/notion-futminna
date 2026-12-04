@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f6f3;
+  --color-ink: #111111;
+  --color-card: #ffffff;
+  --color-green: #0f7b3d;
+  --color-green-soft: #e3f2e7;
+  --color-green-tint: #9bd8ae;
+  --color-gold: #f2c230;
+  --color-muted: #5c5c55;
+  --color-fineprint: #9a9a93;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-display: var(--font-archivo-black), var(--font-archivo), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+
+  --shadow-card: 5px 5px 0 0 #111111;
+  --shadow-card-sm: 4px 4px 0 0 #111111;
+  --shadow-card-lg: 7px 7px 0 0 #111111;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-green-tint);
+}
+
+/* Visible focus ring everywhere (DESIGN.md hard rule) */
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+/* Headline highlighter, carried over from the current site */
+.hl {
+  background: linear-gradient(transparent 62%, #9bd8ae 62%);
+}
+
+/* Giant fading footer wordmark — the one gradient the owner asked for.
+   White fades to transparent on the ink footer. */
+.giant-wordmark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 30%,
+    rgba(255, 255, 255, 0.04) 98%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee tracks (highlights reel) */
+@keyframes nf-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nf-slide 46s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
