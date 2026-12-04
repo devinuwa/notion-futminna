@@ -112,3 +112,22 @@
 - GMAIL_APP_PASSWORD saved in Vercel (Production + Preview, Secret) by Inuwa via browser takeover (the vault cannot fill non-sign-in fields); the checker restored the key name and Preview scope before saving.
 - PR #1 merged by Inuwa 07:06 WAT. Production verified minutes later: https://notion-futminna.vercel.app serves the Next.js rebuild (hero, live stats, sections, team photos from Supabase Storage). The old static site is replaced.
 - Remaining polish items: screenshots at 1440/768/390 (Playwright still blocked in the sandbox; check on a real phone instead); first admin test-send to confirm SMTP end to end; vault note — the secure card saved the app password as a Google login, which may have replaced Inuwa's normal Google password in the vault (fix with a fresh card when convenient).
+
+## 2026-12-04 (later morning): Freebuff features, then UI and copy refresh LIVE
+- Count-up stats (Freebuff style) and the animated Student OS dashboard film
+  were built, verified live over two check rounds, and polished (short loop
+  fade, autopilot rows cascade with the card).
+- UI and copy refresh (owner's brief, direction approved 07:56 WAT with two
+  corrections: Window on America is a venue, not a base; the real member
+  count stays even at 0): Unslop audit in docs/ui-audit.md, copy sweep to
+  zero em/en dashes and zero prose ampersands (grep proven), DESIGN.md
+  rewritten (hairline system, Archivo only, green rationed), header rebuilt,
+  hero rebuilt, admin restyled to the same system. Supabase auth email
+  subjects and footers cleaned in the dashboard the same day.
+- PR #2 merged by Muse at the owner's instruction on 2026-12-04 (merge sha
+  95a4824). Verified live on production minutes later: new title, hero copy
+  and section labels serving.
+- Still open: two stored event rows keep old punctuation until an admin
+  edits them (exact wording in PR #2); local screenshot capture stays
+  blocked in the sandbox, so no PR screenshots; the ui-copy-refresh branch
+  still exists remotely (one click delete, like rebuild/nextjs).
