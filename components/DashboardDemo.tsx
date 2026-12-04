@@ -67,12 +67,14 @@ export default function DashboardDemo() {
       return;
     }
     if (!running) return;
-    const id = setInterval(
+    // The fade-out step is short (450ms) so the loop never sits on a blank
+    // phone; every story step gets 1400ms.
+    const id = setTimeout(
       () => setStep((s) => (s >= LAST_STEP ? 0 : s + 1)),
-      1400
+      step === LAST_STEP ? 450 : 1400
     );
-    return () => clearInterval(id);
-  }, [running]);
+    return () => clearTimeout(id);
+  }, [running, step]);
 
   const checked = step >= 7 ? 3 : step >= 3 ? 3 : step >= 2 ? 2 : step >= 1 ? 1 : 0;
   const progress = Math.round((checked / TASKS.length) * 100);
@@ -193,7 +195,7 @@ export default function DashboardDemo() {
                   <li
                     key={row}
                     className={`rounded-[8px] border-2 border-ink bg-white px-2 py-1 font-mono text-[11px] transition-all duration-500 ${
-                      step >= 7 + (i === 2 ? 1 : 0)
+                      step >= 6 + i
                         ? "translate-y-0 opacity-100"
                         : "translate-y-1 opacity-0"
                     }`}
