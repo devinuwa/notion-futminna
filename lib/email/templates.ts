@@ -84,13 +84,18 @@ export async function renderTemplate(
         unsubscribeUrl: unsub,
       });
       break;
-    case "welcome":
+    case "welcome": {
+      const rawLevel = s("level");
       element = createElement(WelcomeEmail, {
         firstName: s("firstName", "friend"),
+        fullName: s("fullName") || s("name", "New member"),
         memberCode: s("memberCode"),
+        department: s("department", "Mechatronics Engineering"),
+        level: /^\d+$/.test(rawLevel) ? `${rawLevel} level` : rawLevel || "300 level",
         unsubscribeUrl: unsub,
       });
       break;
+    }
   }
   const html = await render(element);
   const text = await render(element, { plainText: true });

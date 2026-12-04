@@ -13,6 +13,8 @@ export interface AudienceRecipient {
   name: string;
   memberCode?: string;
   ticketCode?: string;
+  department?: string;
+  level?: string;
 }
 
 export async function resolveAudience(
@@ -35,20 +37,32 @@ export async function resolveAudience(
     if (kind === "level") query = query.eq("level", value);
     const { data } = await query;
     for (const m of data || []) {
-      add({ email: m.email, name: m.full_name, memberCode: m.member_code || undefined });
+      add({
+        email: m.email,
+        name: m.full_name,
+        memberCode: m.member_code || undefined,
+        department: m.department || undefined,
+        level: m.level || undefined,
+      });
     }
   } else if (kind === "event") {
     const { data } = await supabase
       .from("registrations")
       .select(
-        "guest_name, guest_email, ticket_code, member:members(full_name, email, member_code)",
+        "guest_name, guest_email, ticket_code, member:members(full_name, email, member_code, department, level)",
       )
       .eq("event_id", value);
     for (const r of (data || []) as unknown as Array<{
       guest_name: string | null;
       guest_email: string | null;
       ticket_code: string;
-      member: { full_name: string; email: string; member_code: string | null } | null;
+      member: {
+        full_name: string;
+        email: string;
+        member_code: string | null;
+        department: string | null;
+        level: string | null;
+      } | null;
     }>) {
       if (r.member) {
         add({
@@ -56,6 +70,8 @@ export async function resolveAudience(
           name: r.member.full_name,
           memberCode: r.member.member_code || undefined,
           ticketCode: r.ticket_code,
+          department: r.member.department || undefined,
+          level: r.member.level || undefined,
         });
       } else if (r.guest_email) {
         add({

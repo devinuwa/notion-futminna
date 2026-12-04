@@ -107,6 +107,9 @@ export async function POST(req: Request) {
       const personal = {
         ...data,
         firstName: r.name.split(" ")[0],
+        fullName: r.name,
+        department: r.department || (typeof data.department === "string" ? data.department : ""),
+        level: r.level || (typeof data.level === "string" ? data.level : ""),
         memberCode: r.memberCode || (typeof data.memberCode === "string" ? data.memberCode : ""),
         ticketCode: r.ticketCode || (typeof data.ticketCode === "string" ? data.ticketCode : ""),
       };
