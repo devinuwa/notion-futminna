@@ -20,7 +20,7 @@ const schema = z.object({
   method: z.enum(["qr", "code"]).optional(),
 });
 
-// POST /api/events/[slug]/check-in — public self check-in.
+// POST /api/events/[slug]/check-in: public self check-in.
 // Window rule (see lib/checkin.ts): opens 2h before the event starts,
 // closes 4h after it starts. Double check-ins are refused with a friendly
 // message; the unique ticket/member identity per event prevents duplicates.
@@ -141,6 +141,6 @@ export async function POST(
   return NextResponse.json({
     ok: true,
     name: registration.displayName,
-    message: `Checked in — welcome to ${event.title}, ${registration.displayName.split(" ")[0]}!`,
+    message: `Checked in. Welcome to ${event.title}, ${registration.displayName.split(" ")[0]}!`,
   });
 }

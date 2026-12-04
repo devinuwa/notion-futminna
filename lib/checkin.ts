@@ -3,7 +3,7 @@
 // Window rule: public self check-in opens 2 hours before the event starts
 // and closes 4 hours after the start time. Admin manual check-in is allowed
 // at any time (the admin is standing at the door). A registration that is
-// already checked in can never be checked in again — the database also has
+// already checked in can never be checked in again: the database also has
 // the friendly path covered here, and checked_in_at is only ever set once.
 
 export const CHECKIN_OPENS_BEFORE_MS = 2 * 60 * 60 * 1000; // 2 hours

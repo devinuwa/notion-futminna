@@ -32,6 +32,6 @@ export function formatDay(iso: string): string {
 }
 
 export function formatDateTimeLocal(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "";
   return `${formatDay(iso)} · ${formatEventTime(iso)}`;
 }

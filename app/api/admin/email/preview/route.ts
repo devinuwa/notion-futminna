@@ -15,7 +15,7 @@ const schema = z.object({
   data: z.record(z.string(), z.unknown()).default({}),
 });
 
-// POST /api/admin/email/preview — renders the chosen template with sample
+// POST /api/admin/email/preview: renders the chosen template with sample
 // data so the admin sees exactly what members will receive.
 export async function POST(req: Request) {
   const guard = await adminGuard();

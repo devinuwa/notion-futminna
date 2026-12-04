@@ -1,4 +1,4 @@
--- 0001_init.sql — Notion @ FUTMINNA core schema
+-- 0001_init.sql: Notion @ FUTMINNA core schema
 -- All tables have RLS enabled. Public (anon) can only read published content
 -- and the member count view. All writes happen through server routes that use
 -- the service-role key after server-side checks.

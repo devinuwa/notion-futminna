@@ -13,7 +13,7 @@ const schema = z.object({
   method: z.enum(["qr", "code", "manual"]).default("manual"),
 });
 
-// POST /api/admin/events/[id]/checkin — admin check-in. Admins may check
+// POST /api/admin/events/[id]/checkin: admin check-in. Admins may check
 // people in at any time (no window restriction: doors open early, people
 // arrive late). Double check-ins are refused with the original time.
 export async function POST(

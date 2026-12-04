@@ -24,7 +24,7 @@ export default function WinnersEmail({
       <Text style={styles.h1}>We have a champion</Text>
       <Text style={styles.body}>
         <b>{winnerName}</b> won <b>{quizTitle}</b> with{" "}
-        <b>{points} points</b>. Congratulations, champion — and well played to
+        <b>{points} points</b>. Congratulations, champion. And well played to
         everyone who took part.
       </Text>
       {body &&

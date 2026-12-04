@@ -15,9 +15,9 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 // Friendly display names for the allowlisted admins (the core team is
 // public on the site). Falls back to the raw email for anyone unlisted.
 const ADMIN_LABELS: Record<string, string> = {
-  "inuwamuhammad930@gmail.com": "Inuwa — Technical Lead",
-  "ufidfarooq@gmail.com": "Ibrahim Danjuma — Campus Lead",
-  "peterapeh18@gmail.com": "Peter Apeh — Co-Lead",
+  "inuwamuhammad930@gmail.com": "Inuwa, Technical Lead",
+  "ufidfarooq@gmail.com": "Ibrahim Danjuma, Campus Lead",
+  "peterapeh18@gmail.com": "Peter Apeh, Co-Lead",
 };
 
 export function adminLabel(email: string): string {

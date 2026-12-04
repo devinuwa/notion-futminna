@@ -2,7 +2,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 
 // Provider-agnostic sending. Today the transport is Gmail SMTP via
 // Nodemailer; swapping to Resend later means replacing createTransport()
-// only — every caller uses sendEmail().
+// only: every caller uses sendEmail().
 //
 // LIVE SENDING IS BLOCKED until the owner adds a Gmail App Password:
 // if GMAIL_APP_PASSWORD is empty, sendEmail reports "not-configured" and

@@ -1,4 +1,4 @@
--- 0003_email_unsubscribes.sql — addresses that opted out of community email.
+-- 0003_email_unsubscribes.sql: addresses that opted out of community email.
 -- Written only through the /unsubscribe route (service role). Audience
 -- resolution excludes these addresses from every campaign.
 
