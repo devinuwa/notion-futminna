@@ -56,7 +56,7 @@ export default function TicketCard({
           </p>
           <p className="mt-1 text-[13px] text-muted">
             {checkedIn
-              ? "Checked in — you are inside."
+              ? "Checked in. You are inside."
               : "Show this code or the QR at the door."}
           </p>
         </div>

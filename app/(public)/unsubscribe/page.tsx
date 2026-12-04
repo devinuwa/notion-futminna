@@ -24,7 +24,7 @@ function UnsubscribeInner() {
       <h1 className="font-display text-[30px]">Unsubscribe</h1>
       {state === "done" ? (
         <p className="mt-3 text-[16px] leading-relaxed text-muted" role="status">
-          Done — <b className="text-ink">{email}</b> will no longer receive
+          Done. <b className="text-ink">{email}</b> will no longer receive
           community emails from Notion @ FUTMINNA. You are still a member, and
           you can rejoin the mailing list any time by writing to
           notionfutminna@gmail.com.
@@ -39,7 +39,7 @@ function UnsubscribeInner() {
             <button
               type="submit"
               disabled={state === "busy" || !email}
-              className="rounded-[10px] border-2 border-ink bg-ink px-5 py-3 font-bold text-white disabled:opacity-60"
+              className="rounded-[10px] border border-line bg-ink px-5 py-3 font-bold text-white disabled:opacity-60"
             >
               {state === "busy" ? "Working…" : "Yes, unsubscribe me"}
             </button>

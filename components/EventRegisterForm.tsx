@@ -6,7 +6,7 @@ import TicketCard from "@/components/TicketCard";
 import type { RegistrationRow } from "@/lib/types";
 
 const input =
-  "w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-[16px] placeholder:text-[#8A8A82]";
+  "w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[16px] placeholder:text-[#8A8A82]";
 const label = "mb-2 block text-[14px] font-bold";
 
 export default function EventRegisterForm({
@@ -65,7 +65,7 @@ export default function EventRegisterForm({
 
   if (!registrationOpen) {
     return (
-      <p className="rounded-[10px] border-2 border-dashed border-ink/40 bg-card px-4 py-4 text-[15px] text-muted">
+      <p className="rounded-[10px] border border-dashed border-line bg-card px-4 py-4 text-[15px] text-muted">
         Registration is not open for this event right now.
       </p>
     );
@@ -74,9 +74,9 @@ export default function EventRegisterForm({
   if (result) {
     return (
       <div aria-live="polite">
-        <p className="mb-4 rounded-[10px] border-2 border-ink bg-green-soft px-4 py-3 text-[15px]">
+        <p className="mb-4 rounded-[10px] border border-line bg-green-soft px-4 py-3 text-[15px]">
           {result.already
-            ? "You were already registered — here is your ticket again."
+            ? "You were already registered. Here is your ticket again."
             : "You are registered. Save your ticket code or screenshot this ticket."}
         </p>
         <TicketCard
@@ -123,7 +123,7 @@ export default function EventRegisterForm({
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={`rounded-full border-2 border-ink px-4 py-2 font-mono text-[13px] font-bold ${
+            className={`rounded-full border border-line px-4 py-2 font-mono text-[13px] font-bold ${
               mode === m ? "bg-ink text-white" : "bg-card hover:bg-green-soft"
             }`}
           >
@@ -150,7 +150,7 @@ export default function EventRegisterForm({
             <Link href="/join" className="font-bold text-green hover:underline">
               Register once here
             </Link>{" "}
-            — it takes a minute.
+            It takes a minute.
           </p>
         </div>
       ) : (
@@ -193,14 +193,14 @@ export default function EventRegisterForm({
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-[10px] border-2 border-ink bg-[#FDECEC] px-4 py-3 text-[15px] font-semibold">
+        <p role="alert" className="mt-4 rounded-[10px] border border-line bg-[#FDECEC] px-4 py-3 text-[15px] font-semibold">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={busy}
-        className="mt-5 w-full rounded-[10px] border-2 border-ink bg-green px-5 py-3 text-[16px] font-bold text-white shadow-card-sm disabled:opacity-60 sm:w-auto"
+        className="mt-5 w-full rounded-[10px] border border-line bg-green px-5 py-3 text-[16px] font-bold text-white disabled:opacity-60 sm:w-auto"
       >
         {busy ? "Registering…" : "Register for this event"}
       </button>
