@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import CountUp from "@/components/CountUp";
 
 // Live member count. The server renders the current value; this component
 // then polls /api/member-count so the number updates on its own when new
@@ -28,5 +29,9 @@ export default function MemberCount({ initial }: { initial: number }) {
     };
   }, []);
 
-  return <span aria-live="polite">{count}</span>;
+  return (
+    <span aria-live="polite">
+      <CountUp value={count} />
+    </span>
+  );
 }

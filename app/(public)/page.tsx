@@ -1,5 +1,7 @@
 import Link from "next/link";
 import MemberCount from "@/components/MemberCount";
+import CountUp from "@/components/CountUp";
+import DashboardDemo from "@/components/DashboardDemo";
 import GalleryTabs from "@/components/GalleryTabs";
 import {
   CollabBand,
@@ -76,25 +78,52 @@ export default async function HomePage() {
             </dt>
           </div>
           <div className="rounded-[12px] border-2 border-ink bg-card px-5 py-3 shadow-card-sm">
-            <dd className="font-display text-[22px] leading-none">{eventCount}</dd>
+            <dd className="font-display text-[22px] leading-none">
+              <CountUp value={eventCount} />
+            </dd>
             <dt className="mt-1 text-[13px] font-semibold text-muted">
               events hosted &amp; counting
             </dt>
           </div>
           <div className="rounded-[12px] border-2 border-ink bg-card px-5 py-3 shadow-card-sm">
-            <dd className="font-display text-[22px] leading-none">6</dd>
+            <dd className="font-display text-[22px] leading-none">
+              <CountUp value={6} />
+            </dd>
             <dt className="mt-1 text-[13px] font-semibold text-muted">
               free student templates
             </dt>
           </div>
           <div className="rounded-[12px] border-2 border-ink bg-card px-5 py-3 shadow-card-sm">
-            <dd className="font-display text-[22px] leading-none">100%</dd>
+            <dd className="font-display text-[22px] leading-none">
+              <CountUp value={100} suffix="%" />
+            </dd>
             <dt className="mt-1 text-[13px] font-semibold text-muted">
               free, for every student
             </dt>
           </div>
         </dl>
       </div>
+
+      {/* DASHBOARD DEMO */}
+      <section id="demo" aria-labelledby="demo-h" className="py-11">
+        <div className="mb-7 text-center">
+          <p className="font-mono text-[13px] font-bold uppercase tracking-[1.5px] text-green">
+            See it in action
+          </p>
+          <h2
+            id="demo-h"
+            className="mx-auto mt-2 max-w-[560px] font-display text-[clamp(27px,4.4vw,38px)] leading-tight"
+          >
+            A Student OS dashboard, working for you
+          </h2>
+          <p className="mx-auto mt-3 max-w-[520px] text-[15px] leading-relaxed text-muted">
+            This is what members build at our workshops: one Notion dashboard
+            for classes, assignments and notes, with the repetitive parts on
+            autopilot.
+          </p>
+        </div>
+        <DashboardDemo />
+      </section>
 
       {/* TABBED GALLERY */}
       <section id="events" aria-labelledby="gallery-h" className="py-11">
