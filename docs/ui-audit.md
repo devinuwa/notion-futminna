@@ -100,3 +100,34 @@ Database, auth flows, admin and registration logic, the logo, and the
 brand colours themselves. Live announcement and event rows already in the
 database keep their text until an admin edits them; the exact replacement
 wording is listed in the pull request.
+
+## After the refresh (same greps, branch ui-copy-refresh)
+
+| Check | Before | After |
+| --- | --- | --- |
+| Em or en dashes in source (app, components, emails, lib, db) | 79 | 0 |
+| Ampersands in prose strings | 14 | 0 |
+| `border-2 border-ink` outside the print artefacts | 79 | 0 |
+| `shadow-card` classes outside the print artefacts | 28 | 0 |
+| Monospaced label kickers outside the dashboard film | 7 or more | 0 |
+
+By design, two exceptions remain. The member ID card and the event ticket
+are print artefacts, not web chrome, and keep their ink borders. Inside
+the dashboard film, two small labels stay monospaced because the film is a
+mock of the Notion app itself. Space Mono still carries real data: dates,
+member codes, ticket codes and table figures.
+
+Copy changes of note: the hero is one headline, one sentence, one primary
+button and one quiet link, with the repeated tagline removed. The venue is
+framed as a venue in the Info tab and the email footer names the
+university only. The "100 percent free" stat card is gone. The member
+count stays as the real number, at the owner's decision. The header Join
+button now opens the join page (it pointed at WhatsApp before), and the
+duplicate Join link left the menu.
+
+Screenshots at 1440, 768 and 390, before and after, are linked in the pull
+request. Two things the code cannot fix: the event titles and descriptions
+already stored in the database still carry the old punctuation until an
+admin edits them (exact replacement wording is in the pull request), and
+the two Supabase auth email subjects are set in the Supabase dashboard,
+not in this repo; they were updated there on the same day.
