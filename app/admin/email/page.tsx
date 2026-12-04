@@ -36,7 +36,7 @@ export default async function AdminEmailPage() {
       <h1 className="font-display text-[26px]">Email</h1>
       <p className="mt-1 max-w-[640px] text-[14px] leading-relaxed text-muted">
         Send branded email from the five templates. The daily cap is 400
-        recipients — anything beyond that stays queued for the next day.
+        recipients. Anything beyond that stays queued for the next day.
       </p>
       {!configured && (
         <p role="alert" className="mt-4 rounded-[10px] border border-ink/20 bg-[#FFF7E0] px-4 py-3 text-[14px] leading-relaxed">

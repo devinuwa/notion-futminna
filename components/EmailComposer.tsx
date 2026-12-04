@@ -201,7 +201,7 @@ export default function EmailComposer({
               </select>
               {template === "event-reminder" && (
                 <p className="mt-2 text-[13px] text-muted">
-                  Send this to the event&apos;s own audience — each person gets
+                  Send this to the event&apos;s own audience. Each person gets
                   their own ticket code in the email.
                 </p>
               )}
@@ -292,7 +292,7 @@ export default function EmailComposer({
 
         <div className="mt-5 flex flex-wrap items-end gap-3">
           <button type="button" onClick={doPreview} disabled={busy !== null}
-            className="rounded-[8px] border-2 border-ink bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+            className="rounded-[8px] border border-line bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
             {busy === "preview" ? "Rendering…" : "Preview"}
           </button>
           <div className="flex items-end gap-2">
@@ -307,7 +307,7 @@ export default function EmailComposer({
             </button>
           </div>
           <button type="button" onClick={doSend} disabled={busy !== null || (audienceKind !== "all" && !audienceValue)}
-            className="rounded-[8px] border-2 border-ink bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+            className="rounded-[8px] border border-line bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
             {busy === "send" ? "Working…" : "Send campaign"}
           </button>
         </div>

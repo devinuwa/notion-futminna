@@ -190,7 +190,7 @@ export default function EventsEditor({
         {error && <p role="alert" className="mt-3 text-[14px] font-semibold text-[#9C1C1C]">{error}</p>}
         <div className="mt-4 flex gap-2">
           <button type="submit" disabled={busy}
-            className="rounded-[8px] border-2 border-ink bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+            className="rounded-[8px] border border-line bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
             {busy ? "Saving…" : editingId ? "Save changes" : "Create event"}
           </button>
           {editingId && (
@@ -216,14 +216,14 @@ export default function EventsEditor({
           <article key={ev.id} className="rounded-[10px] border border-ink/15 bg-white p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wide text-green">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-green">
                   {ev.status} · {formatDateTimeLocal(ev.starts_at)}
                 </p>
                 <h3 className="mt-1 text-[16px] font-bold">{ev.title}</h3>
                 <p className="mt-1 text-[13px] text-muted">
                   {regCounts[ev.id] ?? 0} registered · {checkinCounts[ev.id] ?? 0} checked in
                   {ev.capacity ? ` · capacity ${ev.capacity}` : ""} · check-in code{" "}
-                  <span className="font-mono font-bold text-ink">{ev.checkin_code || "—"}</span>
+                  <span className="font-mono font-bold text-ink">{ev.checkin_code || "Not set"}</span>
                 </p>
                 {photoUrl(ev.flyer_path) && <span className="sr-only">Has a flyer</span>}
               </div>

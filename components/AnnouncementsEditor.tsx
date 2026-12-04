@@ -106,7 +106,7 @@ export default function AnnouncementsEditor({
             </label>
             <div className="flex gap-2 pb-1">
               <button type="submit" disabled={busy}
-                className="rounded-[8px] border-2 border-ink bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+                className="rounded-[8px] border border-line bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
                 {busy ? "Saving…" : editingId ? "Save changes" : "Publish"}
               </button>
               {editingId && (
@@ -130,7 +130,7 @@ export default function AnnouncementsEditor({
         )}
         {items.map((a) => (
           <article key={a.id} className="rounded-[10px] border border-ink/15 bg-white p-4">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wide text-green">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-green">
               {a.kind} · {formatDay(a.published_at)}{a.pinned ? " · Pinned" : ""}
             </p>
             <h3 className="mt-1 text-[16px] font-bold">{a.title}</h3>

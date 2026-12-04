@@ -31,7 +31,7 @@ export default async function AdminEventsPage() {
       <h1 className="font-display text-[26px]">Events</h1>
       <p className="mt-1 text-[14px] text-muted">
         Create and publish events. Published events get a public registration
-        link on this site — no Luma needed.
+        link on this site. No Luma needed.
       </p>
       <div className="mt-6">
         <EventsEditor initial={events} regCounts={regCounts} checkinCounts={checkinCounts} />

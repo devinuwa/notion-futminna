@@ -62,7 +62,7 @@ export default function AdminSignIn({
           <button
             type="button"
             onClick={signOut}
-            className="mt-6 rounded-[10px] border-2 border-ink bg-ink px-5 py-3 font-bold text-white"
+            className="mt-6 rounded-[10px] border border-line bg-ink px-5 py-3 font-bold text-white"
           >
             Sign out
           </button>
@@ -71,7 +71,7 @@ export default function AdminSignIn({
         <>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
             Only the core team&apos;s allowlisted emails can enter. We will
-            email you a one-tap sign-in link — no password needed.
+            email you a one-tap sign-in link. No password needed.
           </p>
           <form onSubmit={sendLink} className="mt-6 space-y-4">
             <div>
@@ -85,7 +85,7 @@ export default function AdminSignIn({
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-[16px]"
+                className="w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[16px]"
                 placeholder="you@example.com"
               />
             </div>
@@ -97,7 +97,7 @@ export default function AdminSignIn({
             <button
               type="submit"
               disabled={state === "sending"}
-              className="w-full rounded-[10px] border-2 border-ink bg-green px-5 py-3 font-bold text-white disabled:opacity-60"
+              className="w-full rounded-[10px] border border-line bg-green px-5 py-3 font-bold text-white disabled:opacity-60"
             >
               {state === "sending" ? "Sending…" : "Email me a sign-in link"}
             </button>
