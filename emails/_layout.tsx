@@ -53,7 +53,7 @@ export function EmailLayout({
         >
           <Section>
             <Img
-              src={`${SITE_URL}/assets/lockup.png`}
+              src={`${process.env.NEXT_PUBLIC_SUPABASE_URL || "https://peitudbgvqeagbxajodu.supabase.co"}/storage/v1/object/public/photos/site/lockup.png`}
               alt="Notion @ FUTMINNA"
               width="220"
               height="42"
