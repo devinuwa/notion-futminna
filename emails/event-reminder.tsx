@@ -28,7 +28,7 @@ export default function EventReminderEmail({
       </Text>
       <Text style={styles.body}>
         This is a friendly reminder about the event you registered for. Doors
-        check-in opens 2 hours before the start — come a little early, and
+        check-in opens 2 hours before the start. Come a little early, and
         bring your ticket code or member ID.
       </Text>
       {ticketCode && (

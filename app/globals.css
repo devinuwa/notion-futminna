@@ -10,14 +10,18 @@
   --color-gold: #f2c230;
   --color-muted: #5c5c55;
   --color-fineprint: #9a9a93;
+  --color-line: #e4e1d8;
+  --color-green-deep: #0b6a34;
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-display: var(--font-archivo-black), var(--font-archivo), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
   --font-mono: var(--font-space-mono), monospace;
 
-  --shadow-card: 5px 5px 0 0 #111111;
-  --shadow-card-sm: 4px 4px 0 0 #111111;
-  --shadow-card-lg: 7px 7px 0 0 #111111;
+  /* The refresh removed hard offset shadows. The token names stay so any
+     missed class resolves to no shadow instead of the old offset. */
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-card-sm: 0 0 0 0 transparent;
+  --shadow-card-lg: 0 0 0 0 transparent;
 }
 
 html {
@@ -40,9 +44,11 @@ body {
   outline-offset: 2px;
 }
 
-/* Headline highlighter, carried over from the current site */
-.hl {
-  background: linear-gradient(transparent 62%, #9bd8ae 62%);
+/* Display type is Archivo at 800 with tight spacing (DESIGN.md). The
+   font-display utility only sets the family, so the weight lives here. */
+.font-display {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 /* Giant fading footer wordmark — the one gradient the owner asked for.

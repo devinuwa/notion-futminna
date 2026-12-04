@@ -1,11 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // Animated number in the style of the Freebuff counter: when it first
 // scrolls into view it counts up from 0 to the real value with an ease-out
 // roll; when the value changes later (the live member count) it rolls to
 // the new number. Reduced motion shows the final number immediately.
+
+function subscribeReduced(cb: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function usePrefersReduced() {
+  return useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false
+  );
+}
+
 export default function CountUp({
   value,
   suffix = "",
@@ -33,19 +48,12 @@ export default function CountUp({
     return () => io.disconnect();
   }, []);
 
+  const reduced = usePrefersReduced();
+
   useEffect(() => {
-    if (!started) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      currentRef.current = value;
-      setDisplay(value);
-      return;
-    }
+    if (!started || reduced) return;
     const from = currentRef.current;
     const to = value;
-    if (from === to) {
-      setDisplay(to);
-      return;
-    }
     const dur = from === 0 ? duration : 600;
     const start = performance.now();
     let raf = 0;
@@ -59,11 +67,11 @@ export default function CountUp({
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [started, value, duration]);
+  }, [started, value, duration, reduced]);
 
   return (
     <span ref={ref}>
-      {display.toLocaleString("en-US")}
+      {(reduced ? value : display).toLocaleString("en-US")}
       {suffix}
     </span>
   );

@@ -99,7 +99,7 @@ export default function MembersTable({ members }: { members: MemberRow[] }) {
         <button
           type="button"
           onClick={exportCsv}
-          className="rounded-[8px] border-2 border-ink bg-ink px-4 py-2 text-[14px] font-bold text-white"
+          className="rounded-[8px] border border-line bg-ink px-4 py-2 text-[14px] font-bold text-white"
         >
           Export CSV
         </button>
@@ -130,12 +130,12 @@ export default function MembersTable({ members }: { members: MemberRow[] }) {
               {filtered.map((m) => (
                 <tr key={m.id} className="border-b border-ink/8 last:border-0">
                   <td className="px-4 py-3 font-mono text-[13px] font-bold text-green">
-                    {m.member_code || "—"}
+                    {m.member_code || "Not set"}
                   </td>
                   <td className="px-4 py-3 font-semibold">{m.full_name}</td>
                   <td className="px-4 py-3">{m.email}</td>
-                  <td className="px-4 py-3">{m.department || "—"}</td>
-                  <td className="px-4 py-3">{m.level || "—"}</td>
+                  <td className="px-4 py-3">{m.department || "Not set"}</td>
+                  <td className="px-4 py-3">{m.level || "Not set"}</td>
                   <td className="px-4 py-3">{formatDay(m.created_at)}</td>
                 </tr>
               ))}

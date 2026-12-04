@@ -112,6 +112,6 @@ export function defaultSubject(
     case "winners":
       return `${s("winnerName") || "We have a winner"} won ${s("quizTitle") || "the quiz"}`;
     case "welcome":
-      return "Welcome to Notion @ FUTMINNA — here is your member ID";
+      return "Welcome to Notion @ FUTMINNA. Here is your member ID";
   }
 }

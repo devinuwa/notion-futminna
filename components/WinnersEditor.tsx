@@ -107,7 +107,7 @@ export default function WinnersEditor({ initial }: { initial: QuizWinnerRow[] })
         {error && <p role="alert" className="mt-3 text-[14px] font-semibold text-[#9C1C1C]">{error}</p>}
         <div className="mt-4 flex gap-2">
           <button type="submit" disabled={busy}
-            className="rounded-[8px] border-2 border-ink bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+            className="rounded-[8px] border border-line bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
             {busy ? "Saving…" : editingId ? "Save changes" : "Add winner"}
           </button>
           {editingId && (

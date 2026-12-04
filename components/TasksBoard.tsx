@@ -120,7 +120,7 @@ export default function TasksBoard({
     <li
       key={task.id}
       className={`rounded-[10px] border bg-white px-4 py-3 ${
-        highlight ? "border-2 border-green" : "border-ink/15"
+        highlight ? "border border-green" : "border-line"
       }`}
     >
       <div className="flex flex-wrap items-start gap-3">
@@ -204,7 +204,7 @@ export default function TasksBoard({
         </div>
         {error && <p role="alert" className="mt-3 text-[14px] font-semibold text-[#9C1C1C]">{error}</p>}
         <button type="submit" disabled={busy === "create"}
-          className="mt-4 rounded-[8px] border-2 border-ink bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
+          className="mt-4 rounded-[8px] border border-line bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60">
           {busy === "create" ? "Adding…" : "Add task"}
         </button>
       </form>

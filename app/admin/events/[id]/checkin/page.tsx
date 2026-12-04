@@ -80,7 +80,7 @@ export default async function AdminEventCheckinPage({
       <p className="mt-2 text-[14px]">
         Event check-in code for the door poster:{" "}
         <span className="rounded-[6px] border border-ink/25 bg-white px-2 py-0.5 font-mono text-[15px] font-bold">
-          {event.checkin_code || "—"}
+          {event.checkin_code || "Not set"}
         </span>{" "}
         <span className="text-muted">
           (attendees enter it on the public check-in page)

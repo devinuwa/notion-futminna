@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const input =
-  "w-full rounded-[10px] border-2 border-ink/25 bg-white px-4 py-3 text-[16px] focus:border-green";
+  "w-full rounded-[10px] border border-line/25 bg-white px-4 py-3 text-[16px] focus:border-green";
 
 export default function CheckinForm({ slug }: { slug: string }) {
   const [code, setCode] = useState("");
@@ -34,7 +34,7 @@ export default function CheckinForm({ slug }: { slug: string }) {
 
   if (done) {
     return (
-      <div className="rounded-[12px] border-2 border-ink bg-green-soft p-6 text-center shadow-[6px_6px_0_#111111]">
+      <div className="rounded-[12px] border border-line bg-green-soft p-6 text-center shadow-[6px_6px_0_#111111]">
         <p className="font-display text-[22px]">You are in</p>
         <p role="status" className="mt-2 text-[16px] leading-relaxed">{done}</p>
       </div>
@@ -44,7 +44,7 @@ export default function CheckinForm({ slug }: { slug: string }) {
   return (
     <form
       onSubmit={submit}
-      className="rounded-[12px] border-2 border-ink bg-white p-5 shadow-[6px_6px_0_#111111]"
+      className="rounded-[12px] border border-line bg-white p-5 shadow-[6px_6px_0_#111111]"
     >
       <div className="grid gap-4">
         <div>
@@ -83,7 +83,7 @@ export default function CheckinForm({ slug }: { slug: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-[10px] border-2 border-ink bg-green px-5 py-3 text-[16px] font-bold text-white disabled:opacity-60"
+          className="rounded-[10px] border border-line bg-green px-5 py-3 text-[16px] font-bold text-white disabled:opacity-60"
         >
           {busy ? "Checking in…" : "Check me in"}
         </button>

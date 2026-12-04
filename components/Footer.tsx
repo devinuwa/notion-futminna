@@ -29,7 +29,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener"
             >
-              LinkedIn — Notion @ FUTMINNA
+              Notion @ FUTMINNA on LinkedIn
             </a>
             <a
               className="font-semibold text-green-tint hover:underline"
@@ -45,7 +45,7 @@ export default function Footer() {
               Events
             </Link>
             <Link className="font-semibold text-green-tint hover:underline" href="/#tools">
-              Templates &amp; Tools
+              Templates and Tools
             </Link>
             <Link className="font-semibold text-green-tint hover:underline" href="/join">
               Become a Member
@@ -63,13 +63,13 @@ export default function Footer() {
           </div>
         </div>
         <p className="mt-7 text-[13px] leading-relaxed text-fineprint">
-          Notion @ FUTMINNA — a student community at the Federal University of
-          Technology, Minna. Learn. Build. Connect.
+          Notion @ FUTMINNA is a student community at the Federal University
+          of Technology, Minna.
           <br />
           Made by the Notion @ FUTMINNA community.
         </p>
       </div>
-      {/* Giant fading wordmark — requested directly by the owner. */}
+      {/* Giant fading wordmark: requested directly by the owner. */}
       <div className="mt-9 select-none overflow-hidden px-2 pb-4 text-center" aria-hidden="true">
         <span className="giant-wordmark block whitespace-nowrap font-display text-[min(9.3vw,168px)] leading-[0.85] tracking-[-1px]">
           Notion @ FUTMINNA

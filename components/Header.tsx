@@ -9,60 +9,90 @@ const LINKS = [
   { href: "/#events", label: "Events" },
   { href: "/#announcements", label: "Announcements" },
   { href: "/#about", label: "About" },
-  { href: "/#tools", label: "Templates & Tools" },
+  { href: "/#tools", label: "Templates and Tools" },
   { href: "/#team", label: "Team" },
-  { href: "/join", label: "Join" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper">
-      <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" aria-label="Notion @ FUTMINNA — home">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-3 px-5 py-3">
+        <Link href="/" aria-label="Notion @ FUTMINNA home" className="shrink-0">
           <Image
             src={siteAsset("lockup.png")}
             alt="Notion @ FUTMINNA"
             width={198}
             height={38}
-            className="h-[34px] w-auto"
+            className="h-[32px] w-auto"
             priority
           />
         </Link>
-        <button
-          type="button"
-          className="rounded-lg border-2 border-ink px-3 py-2.5 text-sm font-bold md:hidden"
-          aria-expanded={open}
-          aria-controls="main-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          Menu
-        </button>
+
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-[15px] font-medium hover:text-green"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link
+            href="/join"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-green px-4 py-2 text-[15px] font-semibold text-white transition-colors hover:bg-green-deep"
+          >
+            Join the community
+          </Link>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] hover:bg-[#ECEAE2] md:hidden"
+            aria-expanded={open}
+            aria-controls="main-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {open ? (
+                <path d="M5 5l14 14M19 5L5 19" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
         <nav
           id="main-nav"
-          aria-label="Main"
-          className={`${open ? "flex" : "hidden"} w-full flex-col items-start gap-4 py-2 md:flex md:w-auto md:flex-row md:items-center md:py-0`}
+          aria-label="Menu"
+          className="border-t border-line md:hidden"
         >
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-[15px] font-semibold hover:text-green"
+              className="flex min-h-[44px] items-center px-5 text-[15px] font-medium hover:text-green"
               onClick={() => setOpen(false)}
             >
               {l.label}
             </Link>
           ))}
-          <a
-            className="inline-block rounded-[10px] border-2 border-ink bg-green px-5 py-2 text-[15px] font-bold text-white shadow-card-sm transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-            href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i"
-            target="_blank"
-            rel="noopener"
-          >
-            Join the Community
-          </a>
         </nav>
-      </div>
+      )}
     </header>
   );
 }

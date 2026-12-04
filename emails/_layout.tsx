@@ -64,8 +64,7 @@ export function EmailLayout({
           {children}
           <Hr style={{ borderColor: "#EEEEEE", margin: "28px 0 16px" }} />
           <Text style={{ color: "#5C5C55", fontSize: "12px", lineHeight: "18px", margin: 0 }}>
-            Notion @ FUTMINNA · Federal University of Technology, Minna ·
-            Window on America, FUTMinna Main Library
+            Notion @ FUTMINNA · Federal University of Technology, Minna
             <br />
             You are receiving this because you are a member of the community or
             registered for an event.{" "}

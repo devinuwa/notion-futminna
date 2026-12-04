@@ -12,7 +12,7 @@ const ALLOWED = new Map([
 ]);
 const MAX_BYTES = 5 * 1024 * 1024; // flyers get a little more room: 5MB
 
-// POST /api/admin/events/flyer — admin-only flyer upload to the photos
+// POST /api/admin/events/flyer: admin-only flyer upload to the photos
 // bucket under flyers/. Returns the storage path.
 export async function POST(req: Request) {
   const guard = await adminGuard();

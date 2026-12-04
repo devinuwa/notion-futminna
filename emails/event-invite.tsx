@@ -33,7 +33,7 @@ export default function EventInviteEmail({
       ))}
       <ActionButton href={`${SITE_URL}/e/${slug}`}>Register for this event</ActionButton>
       <Text style={{ ...styles.body, marginTop: "14px" }}>
-        Registration is free. Register early — places are limited, and your
+        Registration is free. Register early. Places are limited, and your
         ticket code is what you check in with at the door.
       </Text>
     </EmailLayout>

@@ -15,7 +15,7 @@ export function SectionHead({
 }) {
   return (
     <div className="mb-6">
-      <p className="font-mono text-[13px] font-bold uppercase tracking-[1.5px] text-green">
+      <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-green">
         {kicker}
       </p>
       <h2 className="mt-2 font-display text-[clamp(27px,4.4vw,38px)] leading-tight">
@@ -27,7 +27,7 @@ export function SectionHead({
 }
 
 const card =
-  "rounded-[14px] border-2 border-ink bg-card shadow-card transition-transform duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-card-lg";
+  "rounded-[14px] border border-line bg-card transition-transform duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:";
 
 export function Pillars() {
   const items = [
@@ -44,7 +44,7 @@ export function Pillars() {
     {
       n: "03",
       t: "Compete",
-      p: "Quiz nights like THE NOTION SHOWDOWN — fast rounds, live scores, champions crowned.",
+      p: "Quiz nights like THE NOTION SHOWDOWN. Fast rounds, live scores, champions crowned.",
     },
     {
       n: "04",
@@ -53,12 +53,12 @@ export function Pillars() {
     },
   ];
   return (
-    <section aria-labelledby="what-h" className="py-11">
+    <section aria-labelledby="what-h" className="py-10 sm:py-16">
       <SectionHead kicker="What we do" title="One community, four ways to grow" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((i) => (
           <div key={i.n} className={`${card} p-5`}>
-            <p className="font-mono text-[14px] font-bold text-green">{i.n}</p>
+            <p className="font-display text-[15px] text-green">{i.n}</p>
             <h3 className="mt-2 font-display text-[20px]">{i.t}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">{i.p}</p>
           </div>
@@ -72,28 +72,28 @@ export function WhoWeAre() {
   const rows = [
     {
       n: "01",
-      t: "Workshops & Learning Labs",
+      t: "Workshops and Learning Labs",
       p: "Hands-on sessions at Window on America, Main Library, that take you from your first Notion page to a full Student OS for your courses, assignments, notes and deadlines.",
     },
     {
       n: "02",
-      t: "Build Sessions & Mini Buildathons",
+      t: "Build Sessions and Mini Buildathons",
       p: "We learn by building. Teams design and ship real Notion workspaces in one sitting, and the best builds get recognised.",
     },
     {
       n: "03",
-      t: "Quizzes & Competitions",
+      t: "Quizzes and Competitions",
       p: "Fast quiz nights like THE NOTION SHOWDOWN, with live scores, champions crowned, and a spotlight each week for members who shine.",
     },
     {
       n: "04",
-      t: "Templates, Tools & Community",
+      t: "Templates, Tools and Community",
       p: "Six free student templates, a CGPA calculator and a flyer generator, plus a WhatsApp community where students across departments help each other every day.",
     },
   ];
   return (
-    <section id="about" aria-labelledby="about-h" className="py-11">
-      <SectionHead kicker="Who we are & what we do" title="Learn Notion by building real workspaces.">
+    <section id="about" aria-labelledby="about-h" className="py-10 sm:py-16">
+      <SectionHead kicker="Who we are and what we do" title="Learn Notion by building real workspaces.">
         <p className="mt-2 max-w-[760px] text-[16px] leading-relaxed text-muted">
           Notion @ FUTMINNA is the student community for Notion at the Federal
           University of Technology, Minna. We are students helping students
@@ -106,7 +106,7 @@ export function WhoWeAre() {
         {rows.map((r) => (
           <div
             key={r.n}
-            className="flex gap-5 border-t-2 border-ink py-6 last:border-b-2"
+            className="flex gap-5 border-t border-line py-6 last:border-b-2"
           >
             <p className="min-w-[44px] font-display text-[20px] text-green">{r.n}</p>
             <div>
@@ -129,18 +129,18 @@ const HIGHLIGHTS = [
   { src: "h4.jpg", alt: "Award presentation at The Build Session", cap: "AWARDS" },
   { src: "h5.jpg", alt: "Certificate presentation at Window on America, Minna", cap: "CERTIFICATES" },
   { src: "h6.jpg", alt: "A winner receiving her prize at The Build Session", cap: "PRIZE PRESENTATION" },
-  { src: "h7.jpg", alt: "A participant receiving a gift pack at The Build Session", cap: "GIFTS & GOODIES" },
+  { src: "h7.jpg", alt: "A participant receiving a gift pack at The Build Session", cap: "GIFTS AND GOODIES" },
   { src: "h8.jpg", alt: "The full Notion @ FUTMINNA group photo at The Build Session", cap: "THE WHOLE FAMILY" },
 ];
 
 export function Highlights() {
   const track = [...HIGHLIGHTS, ...HIGHLIGHTS];
   return (
-    <section id="highlights" aria-labelledby="highlights-h" className="py-11">
+    <section id="highlights" aria-labelledby="highlights-h" className="py-10 sm:py-16">
       <SectionHead kicker="Highlights" title="The Build Session, in pictures">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
-          Moments from our first physical event — 18 November 2026, Window on
-          America, FUTMinna Main Library. The reel slides on its own; hover to
+          Moments from our first physical event on 18 November 2026, at
+          Window on America, FUTMinna Main Library. The reel slides on its own; hover to
           pause.{" "}
           <a
             href="https://photos.app.goo.gl/LQDAZdYgniHKtYbY8"
@@ -152,12 +152,12 @@ export function Highlights() {
           </a>
         </p>
       </SectionHead>
-      <div className="marquee overflow-hidden rounded-[14px] border-2 border-ink bg-card shadow-card">
+      <div className="marquee overflow-hidden rounded-[14px] border border-line bg-card">
         <div className="marquee-track gap-4 p-4">
           {track.map((h, i) => (
             <figure
               key={i}
-              className="w-[400px] max-w-[78vw] shrink-0 overflow-hidden rounded-[10px] border-2 border-ink bg-[#E9E7DF]"
+              className="w-[400px] max-w-[78vw] shrink-0 overflow-hidden rounded-[10px] border border-line bg-[#E9E7DF]"
               aria-hidden={i >= HIGHLIGHTS.length}
             >
               <Image
@@ -187,8 +187,8 @@ export function Spotlight({ winner }: { winner: QuizWinnerRow | null }) {
     .map((w) => w[0]?.toUpperCase() || "")
     .join("");
   return (
-    <section id="wins" aria-labelledby="wins-h" className="py-11">
-      <SectionHead kicker="Wins & Spotlight" title="Community spotlight" />
+    <section id="wins" aria-labelledby="wins-h" className="py-10 sm:py-16">
+      <SectionHead kicker="Wins and Spotlight" title="Community spotlight" />
       <div className={`${card} flex flex-wrap items-center gap-6 p-6`}>
         {photo ? (
           <Image
@@ -196,18 +196,18 @@ export function Spotlight({ winner }: { winner: QuizWinnerRow | null }) {
             alt={`Portrait of ${winner.name}`}
             width={168}
             height={168}
-            className="h-[168px] w-[168px] rounded-full border-2 border-ink object-cover shadow-card-sm"
+            className="h-[168px] w-[168px] rounded-full border border-line object-cover"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-[120px] w-[120px] items-center justify-center rounded-full border-2 border-ink bg-gold font-display text-[34px] shadow-card-sm"
+            className="flex h-[120px] w-[120px] items-center justify-center rounded-full border border-line bg-gold font-display text-[34px]"
           >
             {initials}
           </div>
         )}
         <div className="min-w-[240px] flex-1">
-          <h3 className="font-display text-[24px]">{winner.name} — Notion Champion</h3>
+          <h3 className="font-display text-[24px]">{winner.name}, Notion Champion</h3>
           <p className="mt-2 max-w-[560px] leading-relaxed text-muted">
             <b className="text-ink">
               1st Place · {winner.quiz_title} · {winner.points} points
@@ -225,21 +225,21 @@ const NOTION_PAGE =
   "https://app.notion.com/p/Notion-FUTMINNA-3c5dc70751b580f0a9a1dd5b664cbb6c";
 
 const TOOLS = [
-  { t: "Student OS Dashboard", p: "Your whole semester in one place — courses, timetable and weekly review.", href: NOTION_PAGE },
-  { t: "Assignment Tracker", p: "Every assignment, course, due date and status — never miss a deadline again.", href: NOTION_PAGE },
+  { t: "Student OS Dashboard", p: "Your whole semester in one place: courses, timetable and weekly review.", href: NOTION_PAGE },
+  { t: "Assignment Tracker", p: "Every assignment, course, due date and status. Never miss a deadline again.", href: NOTION_PAGE },
   { t: "Class Notes", p: "A clean structure for lecture notes: key points, examples and questions to ask.", href: NOTION_PAGE },
   { t: "Exam Revision Planner", p: "Plan revision topic by topic and track your confidence before exams.", href: NOTION_PAGE },
   { t: "Project Planner", p: "Tasks, owners and deadlines for team projects and builds.", href: NOTION_PAGE },
   { t: "Habit Tracker", p: "Build study habits that stick, one ticked day at a time.", href: NOTION_PAGE },
-  { t: "CGPA Calculator", p: "Our own calculator on the FUTMINNA 5.0 scale — add courses, units and grades, see your GPA and CGPA instantly.", href: "https://student-os-flyer.vercel.app/cgpa.html", go: "Open the calculator →" },
+  { t: "CGPA Calculator", p: "Our own calculator on the FUTMINNA 5.0 scale. Add your courses, units and grades and see your GPA and CGPA at once.", href: "https://student-os-flyer.vercel.app/cgpa.html", go: "Open the calculator →" },
   { t: "Attendee Flyer Generator", p: "Going to an event? Make your personalised “I will be attending” flyer in seconds.", href: "https://student-os-flyer.vercel.app/", go: "Make your flyer →" },
-  { t: "Notion Academy", p: "Learn Notion the official way — free lessons from the Notion team, plus tutorials on our Resources page.", href: "https://academy.notion.com", go: "Start learning →" },
+  { t: "Notion Academy", p: "Free lessons from the Notion team, plus tutorials on our Resources page.", href: "https://academy.notion.com", go: "Start learning →" },
 ];
 
 export function Tools() {
   return (
-    <section id="tools" aria-labelledby="tools-h" className="py-11">
-      <SectionHead kicker="Templates & Tools" title="Free, and made for FUTMinna students">
+    <section id="tools" aria-labelledby="tools-h" className="py-10 sm:py-16">
+      <SectionHead kicker="Templates and Tools" title="Free, and made for FUTMinna students">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
           Open any template on our Notion page and duplicate it into your own
           workspace. The tools run right in your browser.
@@ -277,7 +277,7 @@ const TEAM = [
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-h" className="py-11">
+    <section id="team" aria-labelledby="team-h" className="py-10 sm:py-16">
       <SectionHead kicker="Core Team" title="Meet the team" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {TEAM.map((m) => (
@@ -287,7 +287,7 @@ export function Team() {
               alt={`Portrait of ${m.name}`}
               width={400}
               height={500}
-              className="mb-3 aspect-[4/5] w-full rounded-[10px] border-2 border-ink object-cover"
+              className="mb-3 aspect-[4/5] w-full rounded-[10px] border border-line object-cover"
             />
             <h3 className="text-[16px] font-bold leading-snug">{m.name}</h3>
             <p className="mt-1 font-mono text-[12px] font-bold text-green">{m.role}</p>
@@ -300,11 +300,11 @@ export function Team() {
 
 export function JoinSteps() {
   return (
-    <section id="join" aria-labelledby="join-h" className="py-11">
+    <section id="join" aria-labelledby="join-h" className="py-10 sm:py-16">
       <SectionHead kicker="Membership" title="Free for every student at FUTMinna">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
-          Not only technical courses — every department, every level. Join in
-          three steps:
+          Open to every department and every level, not only technical
+          courses. Join in three steps:
         </p>
       </SectionHead>
       <div className="grid gap-4 md:grid-cols-3">
@@ -319,7 +319,7 @@ export function JoinSteps() {
           </p>
           <Link
             href="/join"
-            className="inline-block rounded-[10px] border-2 border-ink bg-green px-5 py-2 font-bold text-white shadow-card-sm"
+            className="inline-block rounded-[10px] border border-line bg-green px-5 py-2 font-bold text-white"
           >
             Register now
           </Link>
@@ -336,7 +336,7 @@ export function JoinSteps() {
             href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i"
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border-2 border-ink bg-card px-5 py-2 font-bold shadow-card-sm"
+            className="inline-block rounded-[10px] border border-line bg-card px-5 py-2 font-bold"
           >
             Join WhatsApp group
           </a>
@@ -352,7 +352,7 @@ export function JoinSteps() {
           </p>
           <Link
             href="/#events"
-            className="inline-block rounded-[10px] border-2 border-ink bg-card px-5 py-2 font-bold shadow-card-sm"
+            className="inline-block rounded-[10px] border border-line bg-card px-5 py-2 font-bold"
           >
             See events
           </Link>
@@ -364,9 +364,9 @@ export function JoinSteps() {
 
 export function CollabBand() {
   return (
-    <section aria-labelledby="collab-h" className="py-11">
-      <div className="rounded-[16px] border-2 border-ink bg-ink p-8 text-white shadow-card">
-        <p className="font-mono text-[13px] font-bold tracking-[1.5px] text-green-tint">
+    <section aria-labelledby="collab-h" className="py-10 sm:py-16">
+      <div className="rounded-[16px] border border-line bg-ink p-8 text-white">
+        <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-green-tint">
           WORK WITH US
         </p>
         <h2 className="mt-2 font-display text-[clamp(27px,4.4vw,38px)] leading-tight">
@@ -374,7 +374,7 @@ export function CollabBand() {
         </h2>
         <p className="mt-2 max-w-[640px] leading-relaxed text-[#CFCFC8]">
           Want us to speak at your event, run a workshop for your class or
-          department, or partner with your community? Send a request — or write
+          department, or partner with your community? Send a request, or write
           to us at{" "}
           <a className="font-bold text-green-tint hover:underline" href="mailto:notionfutminna@gmail.com">
             notionfutminna@gmail.com
@@ -386,7 +386,7 @@ export function CollabBand() {
             href="https://vaulted-leopard-039.notion.site/427dc70751b5805cac5edbd7d1a0293f"
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border-2 border-ink bg-green px-5 py-2 font-bold text-white"
+            className="inline-block rounded-[10px] border border-line bg-green px-5 py-2 font-bold text-white"
           >
             Request an event / collaboration
           </a>
@@ -394,7 +394,7 @@ export function CollabBand() {
             href={NOTION_PAGE}
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border-2 border-ink bg-white px-5 py-2 font-bold text-ink"
+            className="inline-block rounded-[10px] border border-line bg-white px-5 py-2 font-bold text-ink"
           >
             Visit our Notion page
           </a>

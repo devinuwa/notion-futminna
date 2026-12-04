@@ -25,7 +25,7 @@ export default async function EventPage({
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div>
-          <p className="font-mono text-[13px] font-bold uppercase tracking-wide text-green">
+          <p className="text-[12px] font-semibold uppercase tracking-[1.5px] text-green">
             {event.status === "published" ? "Upcoming event" : "Past event"}
           </p>
           <h1 className="mt-2 font-display text-[clamp(30px,5vw,44px)] leading-tight">
@@ -72,7 +72,7 @@ export default async function EventPage({
               alt={`Flyer for ${event.title}`}
               width={760}
               height={950}
-              className="w-full rounded-[12px] border-2 border-ink shadow-card"
+              className="w-full rounded-[12px] border border-line"
             />
           </div>
         )}

@@ -1,12 +1,12 @@
--- 0002_seed.sql — seed data taken word-for-word from the current live site
+-- 0002_seed.sql: seed data taken word-for-word from the current live site
 -- (~/workspace/notion-futminna-site/index.html). Do not invent events.
 
 insert into public.events (slug, title, description, starts_at, venue, flyer_path, status, checkin_code)
 values
   (
     'the-build-session',
-    'The Build Session — Learning Lab + Mini Buildathon',
-    'Our first physical event: Notioneers went from virtual to reality — learning, building and connecting.',
+    'The Build Session: Learning Lab and Mini Buildathon',
+    'Our first physical event. Members who had only met online learned, built and connected in person.',
     '2026-11-18T10:00:00+01:00',
     'Window on America, FUTMinna Main Library',
     null,
@@ -25,8 +25,8 @@ values
   ),
   (
     'build-your-student-os-workshop',
-    'Build Your Student OS — Student OS Workshop',
-    'A hands-on workshop: build your own Student OS in Notion — one workspace for your courses, assignments, notes and deadlines. Bring a laptop and charger, and create a free Notion account before the session.',
+    'Build Your Student OS Workshop',
+    'A hands-on workshop: build your own Student OS in Notion, one workspace for your courses, assignments, notes and deadlines. Bring a laptop and charger, and create a free Notion account before the session.',
     '2026-12-02T13:00:00+01:00',
     'Window on America, FUTMinna Main Library',
     'site/flyer-student-os.jpg',

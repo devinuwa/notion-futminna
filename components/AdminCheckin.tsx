@@ -10,7 +10,7 @@ import type { AttendeeRow } from "@/app/admin/events/[id]/checkin/page";
 // - Type or paste a ticket code / member ID / email (method: code).
 // - Scan a ticket QR with the camera where the browser supports the
 //   BarcodeDetector API (method: qr); everywhere else the code printed
-//   under the QR is typed instead — that is the deliberate fallback.
+//   under the QR is typed instead: that is the deliberate fallback.
 // - Live attendance: Supabase Realtime on registrations, with a 15-second
 //   polling fallback via router.refresh().
 
@@ -24,7 +24,7 @@ export default function AdminCheckin({
   const router = useRouter();
   // Attendees come from the server component; every action and the
   // realtime/polling loop calls router.refresh(), which re-renders this
-  // component with fresh data — no local copy to keep in sync.
+  // component with fresh data: no local copy to keep in sync.
   const attendees = initialAttendees;
   const [query, setQuery] = useState("");
   const [code, setCode] = useState("");
@@ -57,7 +57,7 @@ export default function AdminCheckin({
         void supabase.removeChannel(channel);
       };
     } catch {
-      // Realtime unavailable — polling below still applies.
+      // Realtime unavailable: polling below still applies.
     }
     const poll = setInterval(() => router.refresh(), 15000);
     return () => {
@@ -214,7 +214,7 @@ export default function AdminCheckin({
           type="button"
           onClick={() => code.trim() && void checkInCode(code.trim(), "code")}
           disabled={!code.trim()}
-          className="self-end rounded-[8px] border-2 border-ink bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60"
+          className="self-end rounded-[8px] border border-line bg-green px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60"
         >
           Check in code
         </button>
@@ -239,7 +239,7 @@ export default function AdminCheckin({
       {scanning && (
         <video
           ref={videoRef}
-          className="mt-3 w-full max-w-[420px] rounded-[10px] border-2 border-ink"
+          className="mt-3 w-full max-w-[420px] rounded-[10px] border border-line"
           muted
           playsInline
           aria-label="Camera view for scanning a ticket QR code"
@@ -298,7 +298,7 @@ export default function AdminCheckin({
                   type="button"
                   onClick={() => void checkInRow(a)}
                   disabled={busyId === a.id}
-                  className="rounded-[8px] border-2 border-ink bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60"
+                  className="rounded-[8px] border border-line bg-ink px-4 py-2 text-[14px] font-bold text-white disabled:opacity-60"
                 >
                   {busyId === a.id ? "Working…" : "Check in"}
                 </button>

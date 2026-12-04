@@ -21,14 +21,14 @@ function initials(name: string): string {
 function EventCard({ event }: { event: EventRow }) {
   const flyer = photoUrl(event.flyer_path);
   return (
-    <article className="flex flex-col self-start rounded-[14px] border-2 border-ink bg-card p-5 shadow-card">
+    <article className="flex flex-col self-start rounded-[14px] border border-line bg-card p-5">
       {flyer && (
         <Image
           src={flyer}
           alt={`Flyer for ${event.title}`}
           width={640}
           height={400}
-          className="mb-4 w-full rounded-[10px] border-2 border-ink object-cover"
+          className="mb-4 w-full rounded-[10px] border border-line object-cover"
         />
       )}
       <p className="font-mono text-[13px] font-bold text-green">
@@ -39,7 +39,7 @@ function EventCard({ event }: { event: EventRow }) {
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{event.description}</p>
       )}
       {event.venue && (
-        <p className="mt-2 font-mono text-[13px] text-muted">{event.venue}</p>
+        <p className="mt-2 text-[13px] text-muted">{event.venue}</p>
       )}
       <Link
         href={`/e/${event.slug}`}
@@ -53,7 +53,7 @@ function EventCard({ event }: { event: EventRow }) {
 
 function EmptyNote({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-[14px] border-2 border-dashed border-ink/40 bg-card p-6 text-[15px] text-muted">
+    <div className="rounded-[14px] border border-dashed border-line bg-card p-6 text-[15px] text-muted">
       {children}
     </div>
   );
@@ -106,7 +106,7 @@ export default function GalleryTabs({
             tabIndex={active === tab ? 0 : -1}
             onClick={() => setActive(tab)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-2.5 font-mono text-[13px] font-bold ${
+            className={`whitespace-nowrap rounded-full border border-line px-4 py-2.5 text-[13px] font-semibold ${
               active === tab ? "bg-ink text-white" : "bg-card text-ink hover:bg-green-soft"
             }`}
           >
@@ -126,7 +126,7 @@ export default function GalleryTabs({
           ) : (
             <EmptyNote>
               No upcoming event is on the calendar yet. New events are announced
-              first in the WhatsApp community — join and you will not miss the
+              first in the WhatsApp community. Join and you will not miss the
               next one.
             </EmptyNote>
           ))}
@@ -148,9 +148,9 @@ export default function GalleryTabs({
               {announcements.map((a) => (
                 <article
                   key={a.id}
-                  className="rounded-[14px] border-2 border-ink bg-card p-5 shadow-card"
+                  className="rounded-[14px] border border-line bg-card p-5"
                 >
-                  <p className="font-mono text-[12px] font-bold uppercase tracking-wide text-green">
+                  <p className="text-[12px] font-semibold uppercase tracking-wide text-green">
                     {a.kind} · {formatDay(a.published_at)}
                     {a.pinned ? " · Pinned" : ""}
                   </p>
@@ -171,7 +171,7 @@ export default function GalleryTabs({
                 return (
                   <article
                     key={w.id}
-                    className="flex items-center gap-4 rounded-[14px] border-2 border-ink bg-card p-5 shadow-card"
+                    className="flex items-center gap-4 rounded-[14px] border border-line bg-card p-5"
                   >
                     {photo ? (
                       <Image
@@ -179,12 +179,12 @@ export default function GalleryTabs({
                         alt={`Portrait of ${w.name}`}
                         width={84}
                         height={84}
-                        className="h-[84px] w-[84px] rounded-full border-2 border-ink object-cover"
+                        className="h-[84px] w-[84px] rounded-full border border-line object-cover"
                       />
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-full border-2 border-ink bg-gold font-display text-[22px]"
+                        className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-full border border-line bg-gold font-display text-[22px]"
                       >
                         {initials(w.name)}
                       </div>
@@ -205,7 +205,7 @@ export default function GalleryTabs({
           ))}
 
         {active === "Info" && (
-          <div className="rounded-[14px] border-2 border-ink bg-card p-6 shadow-card">
+          <div className="rounded-[14px] border border-line bg-card p-6">
             <h3 className="font-display text-[22px]">Good to know</h3>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted">
               <li>
@@ -214,13 +214,12 @@ export default function GalleryTabs({
                 get your member ID.
               </li>
               <li>
-                We meet at Window on America, FUTMinna Main Library, Bosso
-                Campus. Events are announced on this page and in the WhatsApp
-                community.
+                Each event page shows its own venue. Events are announced on
+                this page and in the WhatsApp community.
               </li>
               <li>
                 At the door, show your ticket code or member ID and the
-                event&apos;s check-in code — check-in opens 2 hours before an
+                event&apos;s check-in code. Check-in opens 2 hours before an
                 event starts.
               </li>
               <li>

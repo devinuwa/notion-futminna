@@ -8,7 +8,7 @@ import { prepareProfilePhoto } from "@/lib/image-client";
 import { photoUrl } from "@/lib/supabase/public";
 
 const inputCls =
-  "w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-[16px] placeholder:text-[#8A8A82]";
+  "w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[16px] placeholder:text-[#8A8A82]";
 const labelCls = "mb-2 block text-[14px] font-bold";
 
 interface JoinedMember extends IdCardData {
@@ -91,7 +91,7 @@ export default function JoinForm() {
   if (member) {
     return (
       <div className="py-10" aria-live="polite">
-        <p className="font-mono text-[13px] font-bold uppercase tracking-[1.5px] text-green">
+        <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-green">
           You are in
         </p>
         <h1 className="mt-2 font-display text-[clamp(30px,5vw,44px)] leading-tight">
@@ -100,7 +100,7 @@ export default function JoinForm() {
         <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-muted">
           Your member ID is{" "}
           <b className="font-mono text-ink">{member.member_code}</b>. Keep it
-          safe — it is your key for event registration and check-in. A welcome
+          safe. It is your key for event registration and check-in. A welcome
           email is on its way to {member.email}.
         </p>
         <div className="mt-8">
@@ -110,7 +110,7 @@ export default function JoinForm() {
           <button
             type="button"
             onClick={downloadCard}
-            className="rounded-[10px] border-2 border-ink bg-green px-5 py-3 font-bold text-white shadow-card-sm"
+            className="rounded-[10px] border border-line bg-green px-5 py-3 font-bold text-white"
           >
             Download ID card
           </button>
@@ -118,13 +118,13 @@ export default function JoinForm() {
             href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i"
             target="_blank"
             rel="noopener"
-            className="rounded-[10px] border-2 border-ink bg-card px-5 py-3 font-bold shadow-card-sm"
+            className="rounded-[10px] border border-line bg-card px-5 py-3 font-bold"
           >
             Join the WhatsApp group
           </a>
           <Link
             href="/#events"
-            className="rounded-[10px] border-2 border-ink bg-card px-5 py-3 font-bold shadow-card-sm"
+            className="rounded-[10px] border border-line bg-card px-5 py-3 font-bold"
           >
             See upcoming events
           </Link>
@@ -220,7 +220,7 @@ export default function JoinForm() {
             id="photo"
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            className="w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-[15px]"
+            className="w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[15px]"
             onChange={onPhoto}
           />
           {photoPreview && (
@@ -228,7 +228,7 @@ export default function JoinForm() {
             <img
               src={photoPreview}
               alt="Your selected profile photo"
-              className="mt-3 h-24 w-24 rounded-[10px] border-2 border-ink object-cover"
+              className="mt-3 h-24 w-24 rounded-[10px] border border-line object-cover"
             />
           )}
           <p className="mt-2 text-[13px] text-muted">
@@ -236,7 +236,7 @@ export default function JoinForm() {
             stays small and clear on your ID card.
           </p>
         </div>
-        {/* Honeypot — hidden from people, tempting to bots. */}
+        {/* Honeypot: hidden from people, tempting to bots. */}
         <div className="hidden" aria-hidden="true">
           <label>
             Website
@@ -248,21 +248,21 @@ export default function JoinForm() {
             />
           </label>
         </div>
-        <p className="rounded-[10px] border-2 border-ink bg-green-soft px-4 py-3 text-[14px] leading-relaxed">
+        <p className="rounded-[10px] border border-line bg-green-soft px-4 py-3 text-[14px] leading-relaxed">
           <b>Privacy:</b> we only keep your name, email, phone, department,
-          level and photo, and we use them to run the community — member ID,
+          level and photo, and we use them to run the community: member ID,
           event registration and announcements. We never sell your data. Ask us
           at notionfutminna@gmail.com any time and we will delete your record.
         </p>
         {error && (
-          <p role="alert" className="rounded-[10px] border-2 border-ink bg-[#FDECEC] px-4 py-3 text-[15px] font-semibold">
+          <p role="alert" className="rounded-[10px] border border-line bg-[#FDECEC] px-4 py-3 text-[15px] font-semibold">
             {error}
           </p>
         )}
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-[10px] border-2 border-ink bg-green px-5 py-3 text-[16px] font-bold text-white shadow-card-sm disabled:opacity-60 sm:w-auto"
+          className="w-full rounded-[10px] border border-line bg-green px-5 py-3 text-[16px] font-bold text-white disabled:opacity-60 sm:w-auto"
         >
           {busy ? "Joining…" : "Register as a member"}
         </button>

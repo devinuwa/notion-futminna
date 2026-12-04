@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
-// POST /api/unsubscribe { email } — records an opt-out. Idempotent.
+// POST /api/unsubscribe { email }: records an opt-out. Idempotent.
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const email =

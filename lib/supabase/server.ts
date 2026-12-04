@@ -21,7 +21,7 @@ export async function createAuthClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Called from a server component — session refresh happens in
+            // Called from a server component: session refresh happens in
             // route handlers / server actions where setting cookies works.
           }
         },

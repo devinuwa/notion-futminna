@@ -12,7 +12,7 @@ const ALLOWED = new Map([
 ]);
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB
 
-// POST /api/join/photo — accepts one profile photo (multipart form field
+// POST /api/join/photo: accepts one profile photo (multipart form field
 // "photo"), validates type and size, stores it in the photos bucket under
 // members/, and returns the storage path for the join form to submit.
 export async function POST(req: Request) {
