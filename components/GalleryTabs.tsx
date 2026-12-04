@@ -21,7 +21,7 @@ function initials(name: string): string {
 function EventCard({ event }: { event: EventRow }) {
   const flyer = photoUrl(event.flyer_path);
   return (
-    <article className="flex flex-col rounded-[14px] border-2 border-ink bg-card p-5 shadow-card">
+    <article className="flex flex-col self-start rounded-[14px] border-2 border-ink bg-card p-5 shadow-card">
       {flyer && (
         <Image
           src={flyer}
