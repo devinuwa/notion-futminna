@@ -16,10 +16,27 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://notion-futminna.vercel.app"),
   title: "Notion @ FUTMINNA | Learn, build and connect",
   description:
     "Notion @ FUTMINNA is the student community at the Federal University of Technology, Minna. Workshops, build sessions, quiz nights, free templates and tools for every student in every department.",
   icons: { icon: siteAsset("cube.png") },
+  openGraph: {
+    title: "Notion @ FUTMINNA | Learn, build and connect",
+    description:
+      "Workshops, build sessions, quiz nights, free templates and tools for FUTMINNA students.",
+    url: "https://notion-futminna.vercel.app",
+    siteName: "Notion @ FUTMINNA",
+    images: [{ url: siteAsset("lockup.png"), alt: "Notion @ FUTMINNA" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Notion @ FUTMINNA | Learn, build and connect",
+    description:
+      "Workshops, build sessions, quiz nights, free templates and tools for FUTMINNA students.",
+    images: [siteAsset("lockup.png")],
+  },
 };
 
 export default function RootLayout({

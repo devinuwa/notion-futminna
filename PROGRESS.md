@@ -157,3 +157,8 @@
 - Registered members panel per event: full list with ticket codes and check-in state, inline edit for guests, check-in toggle, remove, CSV export, and certificates of participation (per person or all at once) generated from one branded template.
 - Public event page: Online marker, Watch the recording and photo album buttons, and a photo slideshow for past events. Event cards carry an ONLINE badge.
 - Tests 43/43, build and lint clean.
+
+## General QA (2026-12-05)
+- Full audit of architecture, stack, load time, schema, security, accessibility and SEO. Report: docs/qa-report-2026-12-05.md. Overall about 8.5/10.
+- Fixed during QA: security headers in next.config, Open Graph and Twitter metadata, robots and sitemap, and migration 0006 adding three indexes (quiz attempts by quiz, quiz answers by question, events by start time), applied live.
+- Verified live: RLS enabled on all 12 tables; the two email tables are service role only. Live timings: home TTFB about 1.1s, join about 0.5s, event pages 0.5 to 0.8s.
