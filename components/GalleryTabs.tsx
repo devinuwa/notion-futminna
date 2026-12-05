@@ -6,6 +6,7 @@ import Image from "next/image";
 import type { AnnouncementRow, EventRow, QuizWinnerRow } from "@/lib/types";
 import { formatDay, formatEventDate, formatEventTime } from "@/lib/format";
 import { photoUrl } from "@/lib/supabase/public";
+import WhatsAppShare from "@/components/WhatsAppShare";
 
 const TABS = ["Upcoming", "Past events", "Announcements", "Quiz winners", "Info"] as const;
 type Tab = (typeof TABS)[number];
@@ -41,12 +42,15 @@ function EventCard({ event }: { event: EventRow }) {
       {event.venue && (
         <p className="mt-2 text-[13px] text-muted">{event.venue}</p>
       )}
-      <Link
-        href={`/e/${event.slug}`}
-        className="mt-4 font-bold text-green hover:underline"
-      >
-        {event.status === "published" ? "Register →" : "See details →"}
-      </Link>
+      <div className="mt-4 flex items-center gap-5">
+        <Link
+          href={`/e/${event.slug}`}
+          className="font-bold text-green hover:underline"
+        >
+          {event.status === "published" ? "Register →" : "See details →"}
+        </Link>
+        <WhatsAppShare event={event} variant="link" />
+      </div>
     </article>
   );
 }

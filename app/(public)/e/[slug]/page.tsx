@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import EventRegisterForm from "@/components/EventRegisterForm";
+import WhatsAppShare from "@/components/WhatsAppShare";
 import { getEventBySlug } from "@/lib/data";
 import { formatEventDate, formatEventTime } from "@/lib/format";
 import { photoUrl } from "@/lib/supabase/public";
@@ -56,6 +57,9 @@ export default async function EventPage({
               {event.description}
             </p>
           )}
+          <div className="mt-5">
+            <WhatsAppShare event={event} />
+          </div>
           <div className="mt-8">
             <h2 className="mb-4 font-display text-[22px]">Register</h2>
             <EventRegisterForm
