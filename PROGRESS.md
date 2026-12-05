@@ -131,3 +131,8 @@
   edits them (exact wording in PR #2); local screenshot capture stays
   blocked in the sandbox, so no PR screenshots; the ui-copy-refresh branch
   still exists remotely (one click delete, like rebuild/nextjs).
+
+## 2026-12-05: One-tap member event registration
+- New POST /api/members/lookup (exact member code or email, rate limited, email never returned) plus lib/member-ref.ts helpers with tests (30/30 passing).
+- EventRegisterForm member mode: "Find my details" shows a Welcome back card (name, department, level, member code) and the submit button becomes "Register as {first name}".
+- Verified live end to end with a temporary published event (lookup, registration, duplicate returns the same ticket), then the test event and registration were deleted. Members table now holds 3 real members: NFM-26-0001 Suleiman Adamu, NFM-26-0003 Adewumi, NFM-26-0004 Peter Apeh.
