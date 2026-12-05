@@ -17,6 +17,10 @@ const schema = z.object({
   flyer_path: z.string().trim().max(300).nullable().optional(),
   capacity: z.coerce.number().int().positive().max(100000).nullable().optional(),
   status: z.enum(["draft", "published", "past"]),
+  event_type: z.enum(["physical", "online"]).default("physical"),
+  recording_url: z.string().trim().max(600).optional().or(z.literal("")),
+  album_url: z.string().trim().max(600).optional().or(z.literal("")),
+  gallery_paths: z.array(z.string().trim().max(300)).max(30).optional(),
 });
 
 async function uniqueSlug(
@@ -57,6 +61,10 @@ export async function POST(req: Request) {
       flyer_path: d.flyer_path || null,
       capacity: d.capacity ?? null,
       status: d.status,
+      event_type: d.event_type,
+      recording_url: d.recording_url || null,
+      album_url: d.album_url || null,
+      gallery_paths: d.gallery_paths ?? [],
       checkin_code: generateCheckinCode(),
     })
     .select("*")
@@ -85,6 +93,10 @@ export async function PATCH(req: Request) {
       flyer_path: d.flyer_path || null,
       capacity: d.capacity ?? null,
       status: d.status,
+      event_type: d.event_type,
+      recording_url: d.recording_url || null,
+      album_url: d.album_url || null,
+      gallery_paths: d.gallery_paths ?? [],
     })
     .eq("id", d.id)
     .select("*")

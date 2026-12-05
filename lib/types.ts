@@ -8,6 +8,10 @@ export interface EventRow {
   flyer_path: string | null;
   capacity: number | null;
   status: "draft" | "published" | "past";
+  event_type: "physical" | "online";
+  recording_url: string | null;
+  album_url: string | null;
+  gallery_paths: string[];
   checkin_code: string | null;
   created_at: string;
 }

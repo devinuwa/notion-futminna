@@ -23,7 +23,12 @@ function initials(name: string): string {
 function EventCard({ event }: { event: EventRow }) {
   const flyer = photoUrl(event.flyer_path);
   return (
-    <article className="flex flex-col self-start overflow-hidden rounded-[14px] border border-line bg-card">
+    <article className="relative flex flex-col self-start overflow-hidden rounded-[14px] border border-line bg-card">
+      {event.event_type === "online" && (
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-green-tint px-2.5 py-1 font-mono text-[11px] font-bold text-ink">
+          ONLINE
+        </span>
+      )}
       {flyer ? (
         <Image
           src={flyer}

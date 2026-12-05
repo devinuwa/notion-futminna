@@ -149,3 +149,11 @@
 - Flyers generated for the two events that had none (The Build Session, The Notion Showdown), uploaded to storage and set on their rows. The next upcoming event will take the same treatment as soon as its details exist.
 - WhatsApp share button from the previous entry is live on event pages and cards.
 - Tests 41/41, build and lint clean.
+
+## Event types, recordings, galleries, certificates and member lists (2026-12-05)
+- Migration 0005 applied live: events gain event_type (physical/online), recording_url, album_url and gallery_paths.
+- Admin event form: type picker, recording link for online events, flyer upload (as before), photo album link and a multi-photo gallery uploader.
+- After saving an event the admin gets its registration link with Copy and WhatsApp share buttons; the same link and copy button sit on every event row.
+- Registered members panel per event: full list with ticket codes and check-in state, inline edit for guests, check-in toggle, remove, CSV export, and certificates of participation (per person or all at once) generated from one branded template.
+- Public event page: Online marker, Watch the recording and photo album buttons, and a photo slideshow for past events. Event cards carry an ONLINE badge.
+- Tests 43/43, build and lint clean.
