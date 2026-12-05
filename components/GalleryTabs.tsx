@@ -7,8 +7,9 @@ import type { AnnouncementRow, EventRow, QuizWinnerRow } from "@/lib/types";
 import { formatDay, formatEventDate, formatEventTime } from "@/lib/format";
 import { photoUrl } from "@/lib/supabase/public";
 import WhatsAppShare from "@/components/WhatsAppShare";
+import { LEARNING_PATH, TEMPLATE_GROUPS } from "@/lib/resources";
 
-const TABS = ["Upcoming", "Past events", "Announcements", "Quiz winners", "Info"] as const;
+const TABS = ["Upcoming", "Past events", "Announcements", "Quiz winners", "Resources", "Info"] as const;
 type Tab = (typeof TABS)[number];
 
 function initials(name: string): string {
@@ -22,36 +23,145 @@ function initials(name: string): string {
 function EventCard({ event }: { event: EventRow }) {
   const flyer = photoUrl(event.flyer_path);
   return (
-    <article className="flex flex-col self-start rounded-[14px] border border-line bg-card p-5">
-      {flyer && (
+    <article className="flex flex-col self-start overflow-hidden rounded-[14px] border border-line bg-card">
+      {flyer ? (
         <Image
           src={flyer}
           alt={`Flyer for ${event.title}`}
-          width={640}
-          height={400}
-          className="mb-4 w-full rounded-[10px] border border-line object-cover"
+          width={960}
+          height={600}
+          className="aspect-[16/10] w-full object-cover"
         />
-      )}
-      <p className="font-mono text-[13px] font-bold text-green">
-        {formatEventDate(event.starts_at)} · {formatEventTime(event.starts_at)}
-      </p>
-      <h3 className="mt-2 text-[19px] font-bold leading-snug">{event.title}</h3>
-      {event.description && (
-        <p className="mt-2 text-[15px] leading-relaxed text-muted">{event.description}</p>
-      )}
-      {event.venue && (
-        <p className="mt-2 text-[13px] text-muted">{event.venue}</p>
-      )}
-      <div className="mt-4 flex items-center gap-5">
-        <Link
-          href={`/e/${event.slug}`}
-          className="font-bold text-green hover:underline"
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex aspect-[16/10] w-full flex-col justify-between bg-paper p-5"
+          style={{
+            backgroundImage:
+              "radial-gradient(#E3E1DC 1.5px, transparent 1.5px)",
+            backgroundSize: "22px 22px",
+          }}
         >
-          {event.status === "published" ? "Register →" : "See details →"}
-        </Link>
-        <WhatsAppShare event={event} variant="link" />
+          <p className="font-mono text-[12px] font-bold uppercase tracking-[2px] text-green">
+            Notion @ FUTMINNA
+          </p>
+          <p className="font-display text-[26px] leading-tight">{event.title}</p>
+        </div>
+      )}
+      <div className="p-5">
+        <p className="font-mono text-[13px] font-bold text-green">
+          {formatEventDate(event.starts_at)} · {formatEventTime(event.starts_at)}
+        </p>
+        <h3 className="mt-2 text-[21px] font-bold leading-snug">{event.title}</h3>
+        {event.description && (
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">{event.description}</p>
+        )}
+        {event.venue && (
+          <p className="mt-2 text-[13px] text-muted">{event.venue}</p>
+        )}
+        <div className="mt-4 flex items-center gap-5">
+          <Link
+            href={`/e/${event.slug}`}
+            className="font-bold text-green hover:underline"
+          >
+            {event.status === "published" ? "Register →" : "See details →"}
+          </Link>
+          <WhatsAppShare event={event} variant="link" />
+        </div>
       </div>
     </article>
+  );
+}
+
+function ResourceLink({
+  title,
+  source,
+  description,
+  url,
+  cost,
+}: {
+  title: string;
+  source: string;
+  description: string;
+  url: string;
+  cost: string;
+}) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="block rounded-[10px] border border-line bg-card px-4 py-3 hover:bg-green-soft"
+    >
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-[15px] font-bold">{title}</span>
+        <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 font-mono text-[11px] font-bold text-muted">
+          {cost}
+        </span>
+      </span>
+      <span className="mt-1 block text-[13px] font-semibold text-green">
+        {source}
+      </span>
+      <span className="mt-1 block text-[14px] leading-relaxed text-muted">
+        {description}
+      </span>
+    </a>
+  );
+}
+
+function ResourcesPanel() {
+  return (
+    <div>
+      <h3 className="font-display text-[22px]">Learn Notion, from zero to hero</h3>
+      <p className="mt-2 max-w-[640px] text-[15px] leading-relaxed text-muted">
+        Follow the four levels in order, or jump to the one that matches where
+        you are now. Every course here is free.
+      </p>
+      <div className="mt-5 space-y-4">
+        {LEARNING_PATH.map((level) => (
+          <section
+            key={level.level}
+            className="rounded-[14px] border border-line bg-card p-5"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[14px] font-bold text-white">
+                {level.level}
+              </span>
+              <div>
+                <h4 className="text-[17px] font-bold leading-tight">{level.name}</h4>
+                <p className="text-[13px] text-muted">{level.tagline}</p>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {level.resources.map((r) => (
+                <ResourceLink key={r.title} {...r} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <h3 className="mt-8 font-display text-[22px]">Free templates</h3>
+      <p className="mt-2 max-w-[640px] text-[15px] leading-relaxed text-muted">
+        Do not start from a blank page. Pick a template for your kind of work,
+        duplicate it, and make it yours.
+      </p>
+      <div className="mt-5 space-y-6">
+        {TEMPLATE_GROUPS.map((group) => (
+          <section key={group.audience}>
+            <h4 className="text-[16px] font-bold">
+              For {group.audience.toLowerCase()}
+            </h4>
+            <p className="mt-1 text-[14px] text-muted">{group.blurb}</p>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {group.templates.map((t) => (
+                <ResourceLink key={t.title} {...t} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -207,6 +317,8 @@ export default function GalleryTabs({
           ) : (
             <EmptyNote>Quiz winners will be celebrated here.</EmptyNote>
           ))}
+
+        {active === "Resources" && <ResourcesPanel />}
 
         {active === "Info" && (
           <div className="rounded-[14px] border border-line bg-card p-6">

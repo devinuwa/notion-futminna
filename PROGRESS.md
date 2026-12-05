@@ -142,3 +142,10 @@
 - Admin: new Quiz tab (/admin/quiz) to create quizzes, write questions (4 options, correct radio, per-question time limit, default 15s), publish for a shareable /q/<slug> link, end the quiz, publish the top 3 into quiz_winners, download a leaderboard PNG, and generate the winner spotlight flyer (canvas port of the approved Showdown spotlight layout).
 - Play: /q/<slug> join by name or member ID/email, per-question countdown, server-side scoring (correct = up to 1000 points, faster earns more; timeouts score 0). Correct answers stay hidden until the admin ends the quiz, then the leaderboard and a per-player review appear.
 - Verified: 35/35 tests, build and lint clean; full local play-through with two players (scores 1750 vs 1433 ranked correctly); live production play-through (867 points for a 4-second correct answer) with cleanup after. Admin APIs return 401 when signed out.
+
+## Resources tab, billboard event gallery and event flyers (2026-12-05)
+- New Resources tab: a four level path (Start from zero, Build real systems, Automate and use AI, Become a hero) built around Notion Academy, Thomas Frank's free courses and the community's own demos, plus free templates grouped for students, developers, community managers, product managers, designers and automation. All links researched and checked live (lib/resources.ts).
+- Event cards are now billboard style: a large 16:10 flyer across the top of the card, with a branded placeholder for events that have no flyer yet.
+- Flyers generated for the two events that had none (The Build Session, The Notion Showdown), uploaded to storage and set on their rows. The next upcoming event will take the same treatment as soon as its details exist.
+- WhatsApp share button from the previous entry is live on event pages and cards.
+- Tests 41/41, build and lint clean.
