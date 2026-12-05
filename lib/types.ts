@@ -32,6 +32,40 @@ export interface QuizWinnerRow {
   created_at: string;
 }
 
+export interface QuizRow {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  status: "draft" | "live" | "ended";
+  created_by: string | null;
+  created_at: string;
+  ended_at: string | null;
+  winners_published_at: string | null;
+}
+
+export interface QuizQuestionRow {
+  id: string;
+  quiz_id: string;
+  position: number;
+  question: string;
+  options: string[];
+  correct_index: number;
+  time_limit: number;
+}
+
+export interface QuizAttemptRow {
+  id: string;
+  quiz_id: string;
+  player_name: string;
+  member_id: string | null;
+  score: number;
+  correct_count: number;
+  total_time_ms: number;
+  finished_at: string | null;
+  created_at: string;
+}
+
 export interface MemberRow {
   id: string;
   member_code: string | null;
