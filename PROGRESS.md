@@ -136,3 +136,9 @@
 - New POST /api/members/lookup (exact member code or email, rate limited, email never returned) plus lib/member-ref.ts helpers with tests (30/30 passing).
 - EventRegisterForm member mode: "Find my details" shows a Welcome back card (name, department, level, member code) and the submit button becomes "Register as {first name}".
 - Verified live end to end with a temporary published event (lookup, registration, duplicate returns the same ticket), then the test event and registration were deleted. Members table now holds 3 real members: NFM-26-0001 Suleiman Adamu, NFM-26-0003 Adewumi, NFM-26-0004 Peter Apeh.
+
+## 2026-12-05: Built-in quiz (Kahoot-style)
+- Migration 0004 applied live: quizzes, quiz_questions, quiz_attempts, quiz_answers (RLS on; access via API routes). Admin-read policies applied separately for consistency.
+- Admin: new Quiz tab (/admin/quiz) to create quizzes, write questions (4 options, correct radio, per-question time limit, default 15s), publish for a shareable /q/<slug> link, end the quiz, publish the top 3 into quiz_winners, download a leaderboard PNG, and generate the winner spotlight flyer (canvas port of the approved Showdown spotlight layout).
+- Play: /q/<slug> join by name or member ID/email, per-question countdown, server-side scoring (correct = up to 1000 points, faster earns more; timeouts score 0). Correct answers stay hidden until the admin ends the quiz, then the leaderboard and a per-player review appear.
+- Verified: 35/35 tests, build and lint clean; full local play-through with two players (scores 1750 vs 1433 ranked correctly); live production play-through (867 points for a 4-second correct answer) with cleanup after. Admin APIs return 401 when signed out.
