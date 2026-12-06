@@ -162,3 +162,9 @@
 - Full audit of architecture, stack, load time, schema, security, accessibility and SEO. Report: docs/qa-report-2026-12-05.md. Overall about 8.5/10.
 - Fixed during QA: security headers in next.config, Open Graph and Twitter metadata, robots and sitemap, and migration 0006 adding three indexes (quiz attempts by quiz, quiz answers by question, events by start time), applied live.
 - Verified live: RLS enabled on all 12 tables; the two email tables are service role only. Live timings: home TTFB about 1.1s, join about 0.5s, event pages 0.5 to 0.8s.
+
+## Quiz feedback fixes (2026-12-06)
+- Player answer feedback: clicking an option now marks it at once (dark fill with a check, the other options fade, "Answer locked in." shows), the countdown freezes at the answer moment, and when the result arrives the picked option turns green or red while the points banner shows below it. Before this, the options vanished and nothing showed which one you had picked.
+- Spotlight flyer layout fixed: the drawing helpers centred text using the physical canvas width while the flyer draws on a scaled 2160 x 3000 grid, which pushed the title, initials, pill and footer off the left edge. They now take the logical width, and the pill text shrinks to fit its pill.
+- Leaderboard image: more space between the quiz title, the date and the first row.
+- Admin Quiz tab: "Upload winner photo" next to the spotlight button. An uploaded photo is used on the flyer instead of the member profile photo or initials, and can be removed again.
