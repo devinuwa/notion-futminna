@@ -54,29 +54,36 @@ function centered(
   font: string,
   fill: string,
   spacing = 0,
+  width: number = ctx.canvas.width,
 ) {
   ctx.font = font;
   ctx.fillStyle = fill;
   ctx.textBaseline = "alphabetic";
   if (!spacing) {
     const w = ctx.measureText(text).width;
-    ctx.fillText(text, (ctx.canvas.width - w) / 2, y);
+    ctx.fillText(text, (width - w) / 2, y);
     return;
   }
   const widths = [...text].map((ch) => ctx.measureText(ch).width);
   const total =
     widths.reduce((a, b) => a + b, 0) + spacing * (text.length - 1);
-  let x = (ctx.canvas.width - total) / 2;
+  let x = (width - total) / 2;
   [...text].forEach((ch, i) => {
     ctx.fillText(ch, x, y);
     x += widths[i] + spacing;
   });
 }
 
-function dotGrid(ctx: CanvasRenderingContext2D, step: number, r: number) {
+function dotGrid(
+  ctx: CanvasRenderingContext2D,
+  step: number,
+  r: number,
+  width: number = ctx.canvas.width,
+  height: number = ctx.canvas.height,
+) {
   ctx.fillStyle = DOT;
-  for (let x = step; x < ctx.canvas.width; x += step) {
-    for (let y = step; y < ctx.canvas.height; y += step) {
+  for (let x = step; x < width; x += step) {
+    for (let y = step; y < height; y += step) {
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -138,7 +145,7 @@ export async function downloadLeaderboardImage(args: {
   await document.fonts.ready;
   const W = 1200;
   const topRows = args.rows.slice(0, 10);
-  const H = 560 + topRows.length * 96 + 130;
+  const H = 588 + topRows.length * 96 + 130;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -166,9 +173,9 @@ export async function downloadLeaderboardImage(args: {
     GREEN_D,
     4,
   );
-  centered(ctx, args.dateLabel, 398, "400 24px 'Space Mono'", GREY);
+  centered(ctx, args.dateLabel, 416, "400 24px 'Space Mono'", GREY);
 
-  let y = 460;
+  let y = 488;
   for (const row of topRows) {
     const isTop3 = row.rank <= 3;
     if (isTop3) {
@@ -239,7 +246,7 @@ export async function downloadSpotlightFlyer(args: {
 
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, 2160, 3000);
-  dotGrid(ctx, 90, 4);
+  dotGrid(ctx, 90, 4, 2160, 3000);
 
   const lockup = await loadImage(args.lockupUrl);
   if (lockup) {
@@ -247,13 +254,13 @@ export async function downloadSpotlightFlyer(args: {
     const lh = (lockup.height * lw) / lockup.width;
     ctx.drawImage(lockup, 2160 / 2 - lw / 2, 92, lw, lh);
   } else {
-    centered(ctx, "Notion @ FUTMINNA", 190, "800 64px Archivo", INK);
+    centered(ctx, "Notion @ FUTMINNA", 190, "800 64px Archivo", INK, 0, 2160);
   }
 
-  centered(ctx, "COMMUNITY SPOTLIGHT", 322 + 46, "700 46px 'Space Mono'", GREEN_D, 14);
+  centered(ctx, "COMMUNITY SPOTLIGHT", 322 + 46, "700 46px 'Space Mono'", GREEN_D, 14, 2160);
 
   const spotSize = fitFont(ctx, "SPOTLIGHT", 900, "Archivo", 250, 1950);
-  centered(ctx, "SPOTLIGHT", 408 + spotSize, "900 " + spotSize + "px Archivo", INK);
+  centered(ctx, "SPOTLIGHT", 408 + spotSize, "900 " + spotSize + "px Archivo", INK, 0, 2160);
 
   // Mint bar with OF THE WEEK
   ctx.font = "900 108px Archivo";
@@ -296,7 +303,7 @@ export async function downloadSpotlightFlyer(args: {
       .slice(0, 2)
       .map((w) => w[0]?.toUpperCase() || "")
       .join("");
-    centered(ctx, initials, py + ph / 2 + 90, "900 260px Archivo", "#FFFFFF");
+    centered(ctx, initials, py + ph / 2 + 90, "900 260px Archivo", "#FFFFFF", 0, 2160);
   }
   ctx.strokeStyle = INK;
   ctx.lineWidth = 10;
@@ -339,7 +346,7 @@ export async function downloadSpotlightFlyer(args: {
   // Name, department, pill, footer
   const nameText = args.name.toUpperCase();
   const nameSize = fitFont(ctx, nameText, 900, "Archivo", 150, 1980);
-  centered(ctx, nameText, 2400 + nameSize, "900 " + nameSize + "px Archivo", INK);
+  centered(ctx, nameText, 2400 + nameSize, "900 " + nameSize + "px Archivo", INK, 0, 2160);
 
   if (args.department) {
     centered(
@@ -349,17 +356,27 @@ export async function downloadSpotlightFlyer(args: {
       "700 56px 'Space Mono'",
       GREEN_D,
       6,
+      2160,
     );
   }
 
   const pillText = `${args.quizTitle.toUpperCase()} · ${args.place} PLACE · ${args.points} POINTS`;
-  ctx.font = "700 50px 'Space Mono'";
-  const pillW = Math.min(ctx.measureText(pillText).width + 140, 2000);
+  const pillSize = fitFont(ctx, pillText, 700, "'Space Mono'", 50, 1840);
+  ctx.font = `700 ${pillSize}px 'Space Mono'`;
+  const pillW = ctx.measureText(pillText).width + 140;
   ctx.fillStyle = INK;
   ctx.beginPath();
   ctx.roundRect((2160 - pillW) / 2, 2700, pillW, 120, 60);
   ctx.fill();
-  centered(ctx, pillText, 2700 + 82, "700 50px 'Space Mono'", "#FFFFFF");
+  centered(
+    ctx,
+    pillText,
+    2700 + 60 + pillSize * 0.36,
+    `700 ${pillSize}px 'Space Mono'`,
+    "#FFFFFF",
+    0,
+    2160,
+  );
 
   centered(
     ctx,
@@ -368,6 +385,7 @@ export async function downloadSpotlightFlyer(args: {
     "400 36px 'Space Mono'",
     GREY,
     2,
+    2160,
   );
 
   download(await toBlob(canvas), args.filename);

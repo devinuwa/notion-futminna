@@ -65,6 +65,7 @@ export default function QuizPlay({ slug }: { slug: string }) {
     timedOut: boolean;
     points: number;
   } | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [review, setReview] = useState<ReviewItem[] | null>(null);
 
@@ -139,6 +140,7 @@ export default function QuizPlay({ slug }: { slug: string }) {
     async (chosen: number | null) => {
       if (!attemptId || !current || answering.current) return;
       answering.current = true;
+      setSelected(chosen);
       const timeMs = Math.min(
         Date.now() - qStart,
         current.timeLimit * 1000,
@@ -164,6 +166,7 @@ export default function QuizPlay({ slug }: { slug: string }) {
         });
         setTimeout(() => {
           setFeedback(null);
+          setSelected(null);
           answering.current = false;
           setQStart(Date.now());
           if (data.finished) {
@@ -177,6 +180,7 @@ export default function QuizPlay({ slug }: { slug: string }) {
         setFeedback({ correct: false, timedOut: false, points: 0 });
         setTimeout(() => {
           setFeedback(null);
+          setSelected(null);
           setQStart(Date.now());
           setIndex((i) => i + 1);
         }, 1500);
@@ -188,7 +192,8 @@ export default function QuizPlay({ slug }: { slug: string }) {
   // Per-question countdown: a ticking clock state drives the display,
   // and the interval callback submits a timeout when time runs out.
   useEffect(() => {
-    if (phase !== "playing" || !current || feedback) return;
+    if (phase !== "playing" || !current || feedback || selected !== null)
+      return;
     const t = setInterval(() => {
       const now = Date.now();
       setNowTs(now);
@@ -199,7 +204,7 @@ export default function QuizPlay({ slug }: { slug: string }) {
       }
     }, 100);
     return () => clearInterval(t);
-  }, [phase, current, feedback, submitAnswer, qStart]);
+  }, [phase, current, feedback, selected, submitAnswer, qStart]);
 
   const timeLeft = current
     ? Math.max(
@@ -387,10 +392,55 @@ export default function QuizPlay({ slug }: { slug: string }) {
             {current.question}
           </h2>
 
-          {feedback ? (
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {current.options.map((opt, i) => {
+              const picked = selected === i;
+              const locked = selected !== null || feedback !== null;
+              let cls =
+                "border-line bg-card hover:bg-green-soft active:bg-green-soft";
+              if (picked && !feedback) cls = "border-ink bg-ink text-white";
+              if (picked && feedback)
+                cls = feedback.correct
+                  ? "border-green bg-green text-white"
+                  : "border-[#C0392B] bg-[#FDECEC] text-ink";
+              if (!picked && locked) cls = "border-line bg-card opacity-50";
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={locked}
+                  aria-pressed={picked}
+                  onClick={() => submitAnswer(i)}
+                  className={`flex min-h-[56px] items-center justify-between gap-3 rounded-[10px] border px-4 py-3 text-left text-[16px] font-semibold ${cls}`}
+                >
+                  <span>{opt}</span>
+                  {picked && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className="h-5 w-5 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 10.5 8.2 14.5 16 6" />
+                    </svg>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {selected !== null && !feedback && (
+            <p aria-live="polite" className="mt-3 text-[14px] font-semibold">
+              Answer locked in.
+            </p>
+          )}
+          {feedback && (
             <div
               aria-live="polite"
-              className={`mt-5 rounded-[10px] border border-line px-4 py-4 text-[16px] font-bold ${
+              className={`mt-4 rounded-[10px] border border-line px-4 py-4 text-[16px] font-bold ${
                 feedback.correct ? "bg-green-soft" : "bg-[#FDECEC]"
               }`}
             >
@@ -399,19 +449,6 @@ export default function QuizPlay({ slug }: { slug: string }) {
                 : feedback.correct
                   ? `Correct. +${feedback.points} points.`
                   : "Not quite. No points for that one."}
-            </div>
-          ) : (
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {current.options.map((opt, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => submitAnswer(i)}
-                  className="min-h-[56px] rounded-[10px] border border-line bg-card px-4 py-3 text-left text-[16px] font-semibold hover:bg-green-soft"
-                >
-                  {opt}
-                </button>
-              ))}
             </div>
           )}
           <p className="mt-4 text-[13px] text-muted">Playing as {playerName}</p>

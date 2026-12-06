@@ -76,6 +76,10 @@ export default function QuizAdmin({
   const [publishing, setPublishing] = useState(false);
   const [published, setPublished] = useState(false);
   const [imageBusy, setImageBusy] = useState<string | null>(null);
+  const [spotPhoto, setSpotPhoto] = useState<{
+    quizId: string;
+    url: string;
+  } | null>(null);
 
   const loadList = useCallback(async () => {
     const res = await fetch("/api/admin/quizzes");
@@ -243,6 +247,21 @@ export default function QuizAdmin({
     }
   };
 
+  const onSpotPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !selected) return;
+    if (!file.type.startsWith("image/")) {
+      setError("That file is not an image. Pick a photo instead.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () =>
+      setSpotPhoto({ quizId: selected.id, url: String(reader.result) });
+    reader.onerror = () => setError("That photo could not be read.");
+    reader.readAsDataURL(file);
+  };
+
   const spotlight = async () => {
     if (!selected || leaderboard.length === 0) return;
     const winner = leaderboard[0];
@@ -254,7 +273,10 @@ export default function QuizAdmin({
         quizTitle: selected.title,
         points: winner.score,
         place: placeLabel(winner.rank),
-        photoUrl: photoUrl(winner.photo),
+        photoUrl:
+          spotPhoto && spotPhoto.quizId === selected.id
+            ? spotPhoto.url
+            : photoUrl(winner.photo),
         lockupUrl: siteAsset("lockup.png"),
         filename: `${selected.slug}-spotlight.png`,
       });
@@ -671,7 +693,29 @@ export default function QuizAdmin({
                             ? "Making flyer…"
                             : "Spotlight flyer for the winner"}
                         </button>
+                        <label className={`${btnGhost} cursor-pointer`}>
+                          Upload winner photo
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={onSpotPhoto}
+                          />
+                        </label>
                       </div>
+                      {spotPhoto && spotPhoto.quizId === selected.id && (
+                        <p className="text-[13px] text-muted">
+                          Winner photo ready. It will be used on the spotlight
+                          flyer.{" "}
+                          <button
+                            type="button"
+                            className="font-bold text-green hover:underline"
+                            onClick={() => setSpotPhoto(null)}
+                          >
+                            Remove
+                          </button>
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
