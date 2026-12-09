@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Space_Mono } from "next/font/google";
 import "./globals.css";
+import GridBackground from "@/components/GridBackground";
 import { siteAsset } from "@/lib/supabase/public";
 
 const archivo = Archivo({
@@ -48,6 +49,7 @@ export default function RootLayout({
       className={`${archivo.variable} ${spaceMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
+        <GridBackground />
         {children}
       </body>
     </html>

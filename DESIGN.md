@@ -13,7 +13,7 @@ count, which is real data or it does not appear at all.
 
 ## Tokens
 
-- **Paper** `#F7F6F3`: page background. **Ink** `#111111`: text and the footer.
+- **Paper** `#FAF9F6`: page background, carrying the faint grid from the approved community flyer template (locked 2026-12-08) with a slow water-like ripple; the grid rests static under reduced motion. **Ink** `#111111`: text and the footer.
 - **Card** `#FFFFFF`: raised surfaces. **Line** `#E4E1D8`: the one border
   colour, a warm hairline used for cards, inputs, dividers and table rows.
 - **Green** `#0F7B3D`: the only accent. Primary buttons, links, active
