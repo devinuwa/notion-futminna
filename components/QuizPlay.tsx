@@ -476,32 +476,78 @@ export default function QuizPlay({ slug }: { slug: string }) {
               Nobody finished this quiz.
             </p>
           ) : (
-            <ol className="mt-4 space-y-2">
-              {leaderboard.map((row) => (
-                <li
-                  key={row.rank}
-                  className={`flex items-center justify-between rounded-[10px] border border-line px-4 py-3 ${
-                    row.rank <= 3 ? "bg-card" : "bg-paper"
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full font-mono text-[13px] font-bold ${
+            <div className="mt-4">
+              <div className="grid grid-cols-3 items-end gap-2 sm:gap-3">
+                {[leaderboard[1], leaderboard[0], leaderboard[2]].map((row, i) =>
+                  row ? (
+                    <div
+                      key={row.rank}
+                      className={`flex flex-col items-center rounded-2xl px-2 text-center ${
                         row.rank === 1
-                          ? "bg-gold text-ink"
-                          : "bg-line text-ink"
+                          ? "bg-[#2E6BE6] py-6 text-white shadow-[6px_6px_0_#111111]"
+                          : "border border-line bg-card py-4"
                       }`}
                     >
-                      {row.rank}
-                    </span>
-                    <span className="text-[15px] font-semibold">{row.name}</span>
-                  </span>
-                  <span className="font-mono text-[14px] font-bold">
-                    {row.score} pts
-                  </span>
-                </li>
-              ))}
-            </ol>
+                      <span
+                        className={`flex items-center justify-center rounded-full font-mono font-bold ${
+                          row.rank === 1
+                            ? "h-14 w-14 bg-[#FFC800] text-[24px] text-ink"
+                            : row.rank === 2
+                              ? "h-11 w-11 bg-[#C0C8D4] text-[18px] text-ink"
+                              : "h-11 w-11 bg-[#E08A3C] text-[18px] text-ink"
+                        }`}
+                      >
+                        {row.rank}
+                      </span>
+                      <span
+                        className={`mt-3 flex items-center justify-center rounded-full font-bold ${
+                          row.rank === 1
+                            ? "h-11 w-11 bg-white text-[18px] text-[#2E6BE6]"
+                            : "h-9 w-9 bg-[#2E6BE6] text-[15px] text-white"
+                        }`}
+                      >
+                        {row.name.charAt(0).toUpperCase()}
+                      </span>
+                      <span className="mt-2 w-full truncate text-[15px] font-bold">
+                        {row.name}
+                      </span>
+                      <span
+                        className={`font-mono font-bold ${
+                          row.rank === 1 ? "text-[22px] text-[#FFC800]" : "text-[17px] text-[#2E6BE6]"
+                        }`}
+                      >
+                        {row.score}
+                      </span>
+                    </div>
+                  ) : (
+                    <div key={`empty-${i}`} />
+                  ),
+                )}
+              </div>
+              {leaderboard.length > 3 && (
+                <ol className="mt-3 space-y-2">
+                  {leaderboard.slice(3).map((row) => (
+                    <li
+                      key={row.rank}
+                      className="flex items-center justify-between rounded-2xl border border-line bg-paper px-4 py-3"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFC800] font-mono text-[15px] font-bold text-ink">
+                          {row.rank}
+                        </span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2E6BE6] text-[15px] font-bold text-white">
+                          {row.name.charAt(0).toUpperCase()}
+                        </span>
+                        <span className="text-[15px] font-semibold">{row.name}</span>
+                      </span>
+                      <span className="font-mono text-[16px] font-bold text-[#2E6BE6]">
+                        {row.score}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
           )}
           <p className="mt-3 text-[13px] text-muted">
             {playerCount} player{playerCount === 1 ? "" : "s"} finished.
