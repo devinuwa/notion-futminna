@@ -13,3 +13,13 @@ describe("telegram alerts", () => {
     await expect(sendTelegramAlert("t", "d")).resolves.toBe(false);
   });
 });
+
+import { healthMessage } from "../lib/health";
+describe("health message", () => {
+  it("says everything is perfect when healthy", () => {
+    expect(healthMessage(true, { site: "ok", database: "ok" })).toContain("Everything is perfect");
+  });
+  it("reports the issue when degraded", () => {
+    expect(healthMessage(false, { site: "ok", database: "down" })).toContain("down");
+  });
+});
