@@ -19,7 +19,9 @@ export async function POST(
   req: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  if (!rateLimit(`quiz-start:${clientIp(req)}`, 30, 60 * 60 * 1000)) {
+  // 300/hour per IP: a hall of 100 players on one Wi-Fi shares one IP,
+  // so the old 30/hour would have turned most of them away at the door.
+  if (!rateLimit(`quiz-start:${clientIp(req)}`, 300, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many attempts. Please try again in a while." },
       { status: 429 },

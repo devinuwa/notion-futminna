@@ -19,18 +19,22 @@ const schema = z.object({
 // correct answer, so scores cannot be forged from the browser. A small
 // grace window covers network lag; anything beyond the limit counts as
 // a timeout.
+//
+// Database work is three round trips: one parallel batch of reads
+// (quiz with its question count, attempt, question, answers so far),
+// the answer insert, and one attempt update that also stamps
+// finished_at on the last question. It used to be seven or eight
+// sequential queries, which is what made a hall full of players slow.
+//
+// Rate limits: per attempt, so one player cannot flood, plus a high
+// per-IP ceiling. The old limit was 300/hour per IP, which a whole hall
+// on one Wi-Fi would have exhausted between them.
 const GRACE_MS = 2000;
 
 export async function POST(
   req: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  if (!rateLimit(`quiz-answer:${clientIp(req)}`, 300, 60 * 60 * 1000)) {
-    return NextResponse.json(
-      { error: "Too many attempts. Please try again in a while." },
-      { status: 429 },
-    );
-  }
   const { slug } = await params;
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
@@ -38,12 +42,40 @@ export async function POST(
   }
   const { attemptId, questionId, chosenIndex, timeMs } = parsed.data;
 
+  if (
+    !rateLimit(`quiz-answer-attempt:${attemptId}`, 120, 60 * 60 * 1000) ||
+    !rateLimit(`quiz-answer-ip:${clientIp(req)}`, 5000, 60 * 60 * 1000)
+  ) {
+    return NextResponse.json(
+      { error: "Too many attempts. Please try again in a while." },
+      { status: 429 },
+    );
+  }
+
   const supabase = createAdminClient();
-  const { data: quiz } = await supabase
-    .from("quizzes")
-    .select("id, status")
-    .eq("slug", slug)
-    .maybeSingle();
+  const [quizRes, attemptRes, questionRes, answeredRes] = await Promise.all([
+    supabase
+      .from("quizzes")
+      .select("id, status, quiz_questions(count)")
+      .eq("slug", slug)
+      .maybeSingle(),
+    supabase
+      .from("quiz_attempts")
+      .select("id, quiz_id, score, correct_count, total_time_ms, finished_at")
+      .eq("id", attemptId)
+      .maybeSingle(),
+    supabase
+      .from("quiz_questions")
+      .select("id, quiz_id, correct_index, time_limit")
+      .eq("id", questionId)
+      .maybeSingle(),
+    supabase
+      .from("quiz_answers")
+      .select("id", { count: "exact", head: true })
+      .eq("attempt_id", attemptId),
+  ]);
+
+  const quiz = quizRes.data;
   if (!quiz) {
     return NextResponse.json({ error: "Quiz not found." }, { status: 404 });
   }
@@ -54,13 +86,8 @@ export async function POST(
     );
   }
 
-  const { data: attempt } = await supabase
-    .from("quiz_attempts")
-    .select("*")
-    .eq("id", attemptId)
-    .eq("quiz_id", quiz.id)
-    .maybeSingle();
-  if (!attempt) {
+  const attempt = attemptRes.data;
+  if (!attempt || attempt.quiz_id !== quiz.id) {
     return NextResponse.json({ error: "Attempt not found." }, { status: 404 });
   }
   if (attempt.finished_at) {
@@ -70,13 +97,8 @@ export async function POST(
     );
   }
 
-  const { data: question } = await supabase
-    .from("quiz_questions")
-    .select("*")
-    .eq("id", questionId)
-    .eq("quiz_id", quiz.id)
-    .maybeSingle();
-  if (!question) {
+  const question = questionRes.data;
+  if (!question || question.quiz_id !== quiz.id) {
     return NextResponse.json({ error: "Question not found." }, { status: 404 });
   }
 
@@ -108,34 +130,27 @@ export async function POST(
     );
   }
 
+  const questionCount = quiz.quiz_questions?.[0]?.count ?? 0;
+  const answeredCount = (answeredRes.count ?? 0) + 1;
+  const finished = questionCount > 0 && answeredCount >= questionCount;
   const newScore = attempt.score + points;
   const newCorrect = attempt.correct_count + (correct ? 1 : 0);
   const newTime = attempt.total_time_ms + effectiveMs;
-  await supabase
+  const { error: updateError } = await supabase
     .from("quiz_attempts")
     .update({
       score: newScore,
       correct_count: newCorrect,
       total_time_ms: newTime,
+      ...(finished ? { finished_at: new Date().toISOString() } : {}),
     })
     .eq("id", attemptId);
-
-  const { count: answeredCount } = await supabase
-    .from("quiz_answers")
-    .select("id", { count: "exact", head: true })
-    .eq("attempt_id", attemptId);
-  const { count: questionCount } = await supabase
-    .from("quiz_questions")
-    .select("id", { count: "exact", head: true })
-    .eq("quiz_id", quiz.id);
-
-  let finished = false;
-  if ((answeredCount ?? 0) >= (questionCount ?? 0)) {
-    await supabase
-      .from("quiz_attempts")
-      .update({ finished_at: new Date().toISOString() })
-      .eq("id", attemptId);
-    finished = true;
+  if (updateError) {
+    console.error("quiz attempt update failed", updateError);
+    return NextResponse.json(
+      { error: "Something went wrong. Please try again." },
+      { status: 500 },
+    );
   }
 
   return NextResponse.json({
@@ -145,8 +160,8 @@ export async function POST(
     points,
     totalScore: newScore,
     correctCount: newCorrect,
-    answeredCount: answeredCount ?? 0,
-    questionCount: questionCount ?? 0,
+    answeredCount,
+    questionCount,
     finished,
   });
 }
