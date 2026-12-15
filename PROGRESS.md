@@ -168,3 +168,24 @@
 - Spotlight flyer layout fixed: the drawing helpers centred text using the physical canvas width while the flyer draws on a scaled 2160 x 3000 grid, which pushed the title, initials, pill and footer off the left edge. They now take the logical width, and the pill text shrinks to fit its pill.
 - Leaderboard image: more space between the quiz title, the date and the first row.
 - Admin Quiz tab: "Upload winner photo" next to the spotlight button. An uploaded photo is used on the flyer instead of the member profile photo or initials, and can be removed again.
+
+## Quiz 100-player load work (2026-12-15)
+- Health and quiz-state reads cached for a few seconds (in-memory TTL cache
+  with request coalescing, plus CDN s-maxage: health 5s, quiz state 3s).
+  The Telegram monitor and webhook still check health fresh every time, so
+  degradation is never hidden from them. Draft or missing quizzes are never
+  cached.
+- Answer endpoint trimmed from seven or eight sequential database queries
+  to three round trips (one parallel read batch, insert, one update that
+  also stamps finished_at). Rate limits fixed for a hall on one Wi-Fi:
+  answers are now limited per player attempt (120/hour) with a high per-IP
+  ceiling, and joining allows 300/hour per IP instead of 30.
+- Verified three ways: 50/50 tests, type check, lint and build clean;
+  live deployment checked (home, health, monitor, ended quiz); simulated
+  100-player test on a throwaway quiz, 800/800 requests succeeded (join
+  avg 0.68s, answer rounds avg 0.69 to 1.08s, slowest answer 1.77s,
+  waiting-room poll avg 0.20s), database showed 100 attempts, 100
+  finished, 500 answers, then the test quiz was deleted and verified gone.
+  Health burst (100 requests, 50 concurrent) improved from avg 9.3s /
+  slowest 13.7s to avg about 2.6s / slowest about 5.2s; the test client
+  itself is now the bottleneck (a static file bursts at the same speed).
