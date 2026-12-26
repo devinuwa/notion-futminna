@@ -18,7 +18,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-3">
-        <Link href="/" aria-label="Notion @ FUTMINNA home" className="shrink-0">
+        <Link href="/" aria-label="Notion @ FUTMINNA home" className="relative shrink-0">
+          <svg aria-hidden="true" viewBox="0 0 48 40" className="absolute -left-1 -top-2 z-10 h-6 w-8 -rotate-12">
+            <path d="M6 30 C10 12 24 4 40 8 C32 12 28 20 30 30 Z" fill="#C1272D" />
+            <rect x="3" y="28" width="32" height="8" rx="4" fill="#FFFFFF" stroke="#E4E1D8" />
+            <circle cx="41" cy="8" r="6" fill="#FFFFFF" stroke="#E4E1D8" />
+          </svg>
           <Image
             src={siteAsset("lockup.png")}
             alt="Notion @ FUTMINNA"

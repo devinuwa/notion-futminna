@@ -240,17 +240,29 @@ const TOOLS = [
   { t: "Notion Academy", p: "Free lessons from the Notion team, plus tutorials on our Resources page.", href: "https://academy.notion.com", go: "Start learning →" },
 ];
 
+const CAMPUS_COLLECTION =
+  "https://www.notion.com/templates/collections/campus-leader-templates-for-life-outside-the-classroom";
+
+const CAMPUS_TOOLS = [
+  { t: "Apartment Move-In Tracker", p: "From the Notion Campus Leaders collection: plan your move into a hostel or apartment without losing track of anything.", href: CAMPUS_COLLECTION, go: "Open the collection →" },
+  { t: "Job Application Tracker", p: "From the Notion Campus Leaders collection: track internships and job applications in one place.", href: CAMPUS_COLLECTION, go: "Open the collection →" },
+  { t: "Journal", p: "From the Notion Campus Leaders collection: a calm place to capture your thoughts each day.", href: CAMPUS_COLLECTION, go: "Open the collection →" },
+  { t: "Student Club Event Calendar", p: "From the Notion Campus Leaders collection: plan club events and keep every member in the loop.", href: CAMPUS_COLLECTION, go: "Open the collection →" },
+  { t: "Goals Template", p: "From the Notion Campus Leaders collection: set personal and academic goals, then smash them.", href: CAMPUS_COLLECTION, go: "Open the collection →" },
+];
+
 export function Tools() {
   return (
     <section id="tools" aria-labelledby="tools-h" className="py-12 sm:py-20">
       <SectionHead kicker="Templates and Tools" title="Free, and made for FUTMinna students">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
           Open any template on our Notion page and duplicate it into your own
-          workspace. The tools run right in your browser.
+          workspace. We also added picks from the Notion Campus Leaders
+          collection for life outside the classroom.
         </p>
       </SectionHead>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((t, idx) => (
+        {[...TOOLS, ...CAMPUS_TOOLS].map((t, idx) => (
           <Reveal key={t.t} delay={(idx % 3) * 0.07} hover className="h-full">
             <a
             href={t.href}

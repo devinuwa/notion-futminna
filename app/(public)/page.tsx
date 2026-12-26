@@ -55,10 +55,10 @@ export default async function HomePage() {
           </h1>
         </HeroItem>
         <HeroItem index={2}>
-          <p className="mt-5 max-w-[560px] text-[18px] leading-relaxed text-[#2B2B28]">
-          We run workshops, build sessions and quiz nights for FUTMinna
-          students, and share free templates that help you organise your
-            courses, assignments and deadlines.
+          <p className="mt-5 max-w-[560px] text-[18px] italic leading-relaxed text-[#2B2B28]">
+            We teach students how to use Notion, grow local engagement
+            through events and content, and share honest product feedback
+            with the Notion team.
           </p>
         </HeroItem>
         <HeroItem index={3} className="mt-8 flex flex-col gap-3 sm:flex-row">

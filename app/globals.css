@@ -495,3 +495,10 @@ body {
    only, within paper/ink/green tokens. No gradients in chrome. */
 .premium-card{box-shadow:0 1px 2px rgba(17,17,17,.04),0 12px 32px -16px rgba(17,17,17,.16)}
 .premium-photo{box-shadow:0 2px 4px rgba(17,17,17,.06),0 24px 48px -20px rgba(17,17,17,.30)}
+
+/* Christmas snow, a few seconds on load only */
+.snowfall { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; animation: nf-snow-fade 6.5s ease forwards; }
+.snowflake { position: absolute; top: -12px; border-radius: 999px; background: #fff; opacity: .9; box-shadow: 0 0 6px rgba(120,150,180,.45); animation-name: nf-snow-fall; animation-timing-function: linear; animation-iteration-count: 2; }
+@keyframes nf-snow-fall { to { transform: translate3d(var(--drift, 0), 105vh, 0); } }
+@keyframes nf-snow-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
