@@ -16,8 +16,8 @@ const LINKS = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-3 px-5 py-3">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-3">
         <Link href="/" aria-label="Notion @ FUTMINNA home" className="shrink-0">
           <Image
             src={siteAsset("lockup.png")}
@@ -29,12 +29,12 @@ export default function Header() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-2 lg:flex">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-[15px] font-medium hover:text-green"
+              className="rounded-full px-3 py-2 text-[15px] font-medium transition-colors hover:bg-white hover:text-green"
             >
               {l.label}
             </Link>
@@ -50,7 +50,7 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] hover:bg-[#ECEAE2] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] hover:bg-[#ECEAE2] lg:hidden"
             aria-expanded={open}
             aria-controls="main-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -79,7 +79,7 @@ export default function Header() {
         <nav
           id="main-nav"
           aria-label="Menu"
-          className="border-t border-line md:hidden"
+          className="border-t border-line lg:hidden"
         >
           {LINKS.map((l) => (
             <Link

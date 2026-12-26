@@ -5,7 +5,7 @@ import { siteAsset } from "@/lib/supabase/public";
 export default function Footer() {
   return (
     <footer className="mt-16 bg-ink pt-10 text-white">
-      <div className="mx-auto max-w-[1080px] px-5">
+      <div className="mx-auto max-w-[1180px] px-5">
         <Image
           src={siteAsset("lockup-white.png")}
           alt="Notion @ FUTMINNA"

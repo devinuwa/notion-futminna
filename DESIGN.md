@@ -97,3 +97,120 @@ emails: a white rounded card on a soft pale background, the big Notion @
 FUTMINNA lockup at the top, one clear action button, a plain footer. The
 footer names the university only. Venues belong to event listings, never
 to the letterhead, because the community has no permanent venue.
+
+## UI design and review guidelines (from 7 official systems)
+
+Adopted 26 December 2026. Sources, read for principles only, none of them
+replaces this file: Apple Human Interface Guidelines (control size and hit
+areas), Google Material adaptive layout, Microsoft Fluent 2 layout,
+IBM Carbon spacing, W3C WCAG 2.2 contrast minimum, Atlassian spacing
+tokens, Ant Design grid. Where they disagree, the order below decides.
+
+Three levels. **Mandatory** rules fail review if broken. **Recommended**
+rules are the default; break one only with a reason written in the commit
+or pull request. **Project** rules are ours alone and win over a generic
+recommendation from any outside system.
+
+### 1. Spacing and whitespace
+
+- Mandatory: spacing values come from the 4px scale above (4, 8, 12, 16,
+  20, 24, 32, 48, 64). No one off pixel values in chrome. This merges
+  Fluent, Carbon and Atlassian, which all use a fixed scale with tokens.
+- Mandatory: related items sit closer than unrelated items. Grouping is
+  done with distance first, before any divider line or box is added.
+- Recommended: section padding 40px on phones, 64px above. Card padding
+  20 to 24px. Gap between cards 16px, between groups 32px.
+- Project: the faint flyer grid background and the bookshelf wood case
+  are the two rich surfaces. Everything else stays quiet so they read.
+
+### 2. Alignment and visual hierarchy
+
+- Mandatory: one primary action per screen area. Headline, then one
+  supporting sentence, then actions. Nothing competes with the headline.
+- Mandatory: text aligns to one left edge per column. Centred text only
+  for short section heads and the bookshelf detail line.
+- Recommended: hierarchy by size and weight before colour. Green means
+  act here, gold means a win, nothing else gets an accent.
+- Recommended: Ant grid thinking for card rows, 12 columns on desktop,
+  collapsing to 1 column on phones, gutters 16 to 24px. Do not import
+  Ant components; this project is Next.js with Tailwind utilities and
+  its own components.
+
+### 3. Responsive layout
+
+- Mandatory: check 390, 768 and 1440px before calling page work done.
+  No horizontal scroll at any width. Tap targets stay reachable.
+- Mandatory: layout adapts, content does not disappear. Material
+  canonical layouts in spirit: list and detail stack on phones, sit
+  side by side when there is room.
+- Recommended: container max width stays as set in globals. Breakpoints
+  at 640 and 1024px only, unless a component truly needs one more.
+- Project: the bookshelf scales with container units so the whole case
+  is visible on a phone, like the reference. Book spines are artwork;
+  the opened book modal is the readable, accessible surface.
+
+### 4. Buttons and tap areas
+
+- Mandatory: every interactive element has a hit area of at least
+  44 by 44px, even when the visible icon or text is smaller. Apple
+  guidance, and it matches our button minimum height.
+- Mandatory: visible focus ring on keyboard focus, green, 3px outline
+  with offset. Escape closes dialogs. Dialogs trap attention with
+  aria-modal, a labelled close button of 44px, and backdrop click.
+- Recommended: 8px minimum gap between neighbouring tap targets so a
+  thumb cannot hit two at once.
+- Project exception, stated plainly: individual book spines on the
+  shelf are narrower than 44px because they are a picture of a shelf.
+  Every book is still a real button with an aria-label, keyboard focus
+  works, and clicking opens the book. Search, filter and add book
+  controls are full 44px.
+
+### 5. Colour and text readability
+
+- Mandatory: body text contrast 4.5:1 or better against its background,
+  large text 3:1 or better. WCAG 2.2 AA. Muted text #5C5C55 on paper
+  passes; anything lighter is decoration, never information.
+- Mandatory: colour alone never carries meaning. Status also has a
+  word or an icon.
+- Recommended: body 15 to 16px, line height 1.5 to 1.65, line length
+  under about 70 characters for paragraphs.
+- Project: paper, ink, green, gold only, as in Tokens above. No
+  gradients in chrome. The bookshelf covers are the one place many
+  colours appear, because real books look like that.
+
+### 6. Components and design tokens
+
+- Mandatory: reuse the components and tokens in this file before adding
+  new ones. One border colour, one radius set, one type family.
+- Mandatory: new spacing, colour or radius values go into tokens first
+  (globals.css custom properties or Tailwind theme), then get used.
+  Atlassian token discipline, our values.
+- Recommended: a component used twice gets extracted. A component used
+  once stays in its page.
+- Project: Motion is for entrance and scroll reveal only, calm and
+  once. No looping, bouncing or hover dance on content. Reduced motion
+  turns it off. If a click does something, the result must be visible:
+  a book opens, a form submits, a page changes. Animation is never
+  the result.
+
+### Review checklist, run after every page change
+
+1. Spacing all on the 4px scale, groups read by distance.
+2. One primary action, hierarchy clear at a glance.
+3. Screenshots at 390, 768 and 1440px, no horizontal scroll.
+4. Tap areas 44px, focus ring visible, keyboard path works.
+5. Contrast checked for any new text colour.
+6. Tokens reused, no new one off values, no nested cards.
+7. Click test: every button does the visible thing it promises.
+8. Build, lint and tests pass. Report the actual results.
+
+## Premium landing layer (26 December 2026)
+
+References: ui-catalogue, open-ui, awesome-design-stack,
+awesome-inspiration, awesome-ui-libraries, lapa.ninja, landing.gallery,
+saasui.design, component.gallery, uilabs.dev, plus Pinterest landing
+references. Taken from them: editorial warmth on paper, real community
+photography in the hero, honest live counts as proof, one bento feature
+row, generous whitespace, soft elevation on landing cards only.
+Project rules still win: no gradients in chrome, green means act here,
+gold means a win, Motion entrance and reveal only, bookshelf unchanged.

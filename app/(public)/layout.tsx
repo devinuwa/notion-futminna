@@ -7,7 +7,7 @@ export default function PublicLayout({
   return (
     <>
       <Header />
-      <main className="mx-auto w-full max-w-[1080px] flex-1 px-5">{children}</main>
+      <main className="mx-auto w-full max-w-[1180px] flex-1 px-5">{children}</main>
       <Footer />
     </>
   );

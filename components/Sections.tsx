@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { QuizWinnerRow } from "@/lib/types";
 import { formatDay } from "@/lib/format";
 import { photoUrl, siteAsset } from "@/lib/supabase/public";
+import { Reveal } from "@/components/Motion";
 
 export function SectionHead({
   kicker,
@@ -14,20 +15,20 @@ export function SectionHead({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6">
+    <Reveal className="mb-6">
       <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-green">
         {kicker}
       </p>
-      <h2 className="mt-2 font-display text-[clamp(27px,4.4vw,38px)] leading-tight">
+      <h2 className="mt-2 max-w-[720px] font-display text-[clamp(30px,4.6vw,44px)] leading-[1.05]">
         {title}
       </h2>
       {children}
-    </div>
+    </Reveal>
   );
 }
 
 const card =
-  "rounded-[14px] border border-line bg-card transition-transform duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:";
+  "premium-card rounded-[18px] border border-line bg-card";
 
 export function Pillars() {
   const items = [
@@ -53,15 +54,17 @@ export function Pillars() {
     },
   ];
   return (
-    <section aria-labelledby="what-h" className="py-10 sm:py-16">
+    <section aria-labelledby="what-h" className="py-12 sm:py-20">
       <SectionHead kicker="What we do" title="One community, four ways to grow" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((i) => (
-          <div key={i.n} className={`${card} p-5`}>
-            <p className="font-display text-[15px] text-green">{i.n}</p>
-            <h3 className="mt-2 font-display text-[20px]">{i.t}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">{i.p}</p>
-          </div>
+        {items.map((i, idx) => (
+          <Reveal key={i.n} delay={idx * 0.07} hover className={`h-full ${idx===0?"sm:col-span-2 lg:col-span-2":""}`}>
+            <div className={`${card} h-full p-6 sm:p-7 ${idx===0?"!bg-ink text-white":""}`}>
+            <p className={`font-display text-[15px] ${idx===0?"text-green-tint":"text-green"}`}>{i.n}</p>
+            <h3 className={`mt-3 font-display ${idx===0?"text-[32px]":"text-[22px]"}`}>{i.t}</h3>
+              <p className={`mt-2 max-w-[440px] text-[15px] leading-relaxed ${idx===0?"text-[#CFCFC8]":"text-muted"}`}>{i.p}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -92,7 +95,7 @@ export function WhoWeAre() {
     },
   ];
   return (
-    <section id="about" aria-labelledby="about-h" className="py-10 sm:py-16">
+    <section id="about" aria-labelledby="about-h" className="py-12 sm:py-20">
       <SectionHead kicker="Who we are and what we do" title="Learn Notion by building real workspaces.">
         <p className="mt-2 max-w-[760px] text-[16px] leading-relaxed text-muted">
           Notion @ FUTMINNA is the student community for Notion at the Federal
@@ -103,10 +106,11 @@ export function WhoWeAre() {
         </p>
       </SectionHead>
       <div>
-        {rows.map((r) => (
-          <div
+        {rows.map((r, idx) => (
+          <Reveal
             key={r.n}
-            className="flex gap-5 border-t border-line py-6 last:border-b-2"
+            delay={idx * 0.05}
+            className="flex gap-5 rounded-[14px] border-t border-line px-3 py-6 transition-colors last:border-b-2 hover:bg-white sm:px-5"
           >
             <p className="min-w-[44px] font-display text-[20px] text-green">{r.n}</p>
             <div>
@@ -115,7 +119,7 @@ export function WhoWeAre() {
                 {r.p}
               </p>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -136,7 +140,7 @@ const HIGHLIGHTS = [
 export function Highlights() {
   const track = [...HIGHLIGHTS, ...HIGHLIGHTS];
   return (
-    <section id="highlights" aria-labelledby="highlights-h" className="py-10 sm:py-16">
+    <section id="highlights" aria-labelledby="highlights-h" className="py-12 sm:py-20">
       <SectionHead kicker="Highlights" title="The Build Session, in pictures">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
           Moments from our first physical event on 18 November 2026, at
@@ -152,7 +156,7 @@ export function Highlights() {
           </a>
         </p>
       </SectionHead>
-      <div className="marquee overflow-hidden rounded-[14px] border border-line bg-card">
+      <Reveal className="marquee overflow-hidden rounded-[14px] border border-line bg-card">
         <div className="marquee-track gap-4 p-4">
           {track.map((h, i) => (
             <figure
@@ -173,7 +177,7 @@ export function Highlights() {
             </figure>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -187,9 +191,9 @@ export function Spotlight({ winner }: { winner: QuizWinnerRow | null }) {
     .map((w) => w[0]?.toUpperCase() || "")
     .join("");
   return (
-    <section id="wins" aria-labelledby="wins-h" className="py-10 sm:py-16">
+    <section id="wins" aria-labelledby="wins-h" className="py-12 sm:py-20">
       <SectionHead kicker="Wins and Spotlight" title="Community spotlight" />
-      <div className={`${card} flex flex-wrap items-center gap-6 p-6`}>
+      <Reveal hover className={`${card} flex flex-wrap items-center gap-6 p-6`}>
         {photo ? (
           <Image
             src={photo}
@@ -216,7 +220,7 @@ export function Spotlight({ winner }: { winner: QuizWinnerRow | null }) {
             week&apos;s community spotlight.
           </p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -238,7 +242,7 @@ const TOOLS = [
 
 export function Tools() {
   return (
-    <section id="tools" aria-labelledby="tools-h" className="py-10 sm:py-16">
+    <section id="tools" aria-labelledby="tools-h" className="py-12 sm:py-20">
       <SectionHead kicker="Templates and Tools" title="Free, and made for FUTMinna students">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
           Open any template on our Notion page and duplicate it into your own
@@ -246,20 +250,21 @@ export function Tools() {
         </p>
       </SectionHead>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((t) => (
-          <a
-            key={t.t}
+        {TOOLS.map((t, idx) => (
+          <Reveal key={t.t} delay={(idx % 3) * 0.07} hover className="h-full">
+            <a
             href={t.href}
             target="_blank"
             rel="noopener"
-            className={`${card} block p-5`}
+            className={`${card} group block h-full p-6`}
           >
-            <h3 className="text-[17px] font-bold">{t.t}</h3>
+            <div className="flex items-start justify-between gap-3"><h3 className="text-[18px] font-bold">{t.t}</h3><span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-green transition-colors group-hover:bg-green group-hover:text-white">↗</span></div>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.p}</p>
             <span className="mt-3 inline-block text-[14px] font-bold text-green">
-              {t.go || "Get the template →"}
-            </span>
-          </a>
+                {t.go || "Get the template →"}
+              </span>
+            </a>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -277,21 +282,23 @@ const TEAM = [
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-h" className="py-10 sm:py-16">
+    <section id="team" aria-labelledby="team-h" className="py-12 sm:py-20">
       <SectionHead kicker="Core Team" title="Meet the team" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        {TEAM.map((m) => (
-          <div key={m.name} className={`${card} p-4 text-center`}>
+        {TEAM.map((m, idx) => (
+          <Reveal key={m.name} delay={(idx % 3) * 0.07} hover className="h-full">
+            <div className={`${card} h-full p-4 text-left`}>
             <Image
               src={siteAsset(`team/${m.img}`)}
               alt={`Portrait of ${m.name}`}
               width={400}
               height={500}
-              className="mb-3 aspect-[4/5] w-full rounded-[10px] border border-line object-cover"
+              className="mb-4 aspect-[4/5] w-full rounded-[12px] border border-line object-cover grayscale transition duration-300 hover:grayscale-0"
             />
             <h3 className="text-[16px] font-bold leading-snug">{m.name}</h3>
-            <p className="mt-1 font-mono text-[12px] font-bold text-green">{m.role}</p>
-          </div>
+              <p className="mt-1 font-mono text-[12px] font-bold text-green">{m.role}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -300,7 +307,7 @@ export function Team() {
 
 export function JoinSteps() {
   return (
-    <section id="join" aria-labelledby="join-h" className="py-10 sm:py-16">
+    <section id="join" aria-labelledby="join-h" className="py-12 sm:py-20">
       <SectionHead kicker="Membership" title="Free for every student at FUTMinna">
         <p className="mt-2 max-w-[620px] text-[16px] leading-relaxed text-muted">
           Open to every department and every level, not only technical
@@ -308,7 +315,7 @@ export function JoinSteps() {
         </p>
       </SectionHead>
       <div className="grid gap-4 md:grid-cols-3">
-        <div className={`${card} p-5`}>
+        <Reveal delay={0} hover className={`${card} p-6`}>
           <p className="mb-3 flex h-[34px] w-[34px] items-center justify-center rounded-full bg-ink font-display text-white">
             1
           </p>
@@ -319,12 +326,12 @@ export function JoinSteps() {
           </p>
           <Link
             href="/join"
-            className="inline-block rounded-[10px] border border-line bg-green px-5 py-2 font-bold text-white"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-green px-5 py-2 font-bold text-white hover:bg-green-deep"
           >
             Register now
           </Link>
-        </div>
-        <div className={`${card} p-5`}>
+        </Reveal>
+        <Reveal delay={0.07} hover className={`${card} p-6`}>
           <p className="mb-3 flex h-[34px] w-[34px] items-center justify-center rounded-full bg-ink font-display text-white">
             2
           </p>
@@ -336,12 +343,12 @@ export function JoinSteps() {
             href="https://chat.whatsapp.com/GyQ2Y5RPpAlGL1fM9l625i"
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border border-line bg-card px-5 py-2 font-bold"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] border border-line bg-card px-5 py-2 font-bold hover:border-ink/40"
           >
             Join WhatsApp group
           </a>
-        </div>
-        <div className={`${card} p-5`}>
+        </Reveal>
+        <Reveal delay={0.14} hover className={`${card} p-6`}>
           <p className="mb-3 flex h-[34px] w-[34px] items-center justify-center rounded-full bg-ink font-display text-white">
             3
           </p>
@@ -352,11 +359,11 @@ export function JoinSteps() {
           </p>
           <Link
             href="/#events"
-            className="inline-block rounded-[10px] border border-line bg-card px-5 py-2 font-bold"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] border border-line bg-card px-5 py-2 font-bold hover:border-ink/40"
           >
             See events
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -364,8 +371,8 @@ export function JoinSteps() {
 
 export function CollabBand() {
   return (
-    <section aria-labelledby="collab-h" className="py-10 sm:py-16">
-      <div className="rounded-[16px] border border-line bg-ink p-8 text-white">
+    <section aria-labelledby="collab-h" className="py-12 sm:py-20">
+      <Reveal className="premium-photo rounded-[24px] bg-ink p-8 text-white sm:p-12">
         <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-green-tint">
           WORK WITH US
         </p>
@@ -386,7 +393,7 @@ export function CollabBand() {
             href="https://vaulted-leopard-039.notion.site/427dc70751b5805cac5edbd7d1a0293f"
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border border-line bg-green px-5 py-2 font-bold text-white"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-green px-5 py-2 font-bold text-white hover:bg-green-deep"
           >
             Request an event / collaboration
           </a>
@@ -394,12 +401,12 @@ export function CollabBand() {
             href={NOTION_PAGE}
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-[10px] border border-line bg-white px-5 py-2 font-bold text-ink"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-white px-5 py-2 font-bold text-ink"
           >
             Visit our Notion page
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
